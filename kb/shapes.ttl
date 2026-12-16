@@ -1,0 +1,156 @@
+@prefix ex: <https://sprout.local/kb#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:CameraShape a sh:NodeShape ;
+    sh:property ex:stationConstraint ;
+    sh:targetClass ex:Camera .
+
+ex:EquipmentShape a sh:NodeShape ;
+    sh:property ex:deviceCodeConstraint ;
+    sh:targetClass ex:Equipment .
+
+ex:HygrometerShape a sh:NodeShape ;
+    sh:property ex:readingConstraint,
+        ex:unitConstraint ;
+    sh:targetClass ex:Hygrometer .
+
+ex:ObservationShape a sh:NodeShape ;
+    sh:property ex:observedConstraint ;
+    sh:targetClass ex:Observation .
+
+ex:PeaTrayShape a sh:NodeShape ;
+    sh:property ex:cropConstraint ;
+    sh:targetClass ex:PeaTray .
+
+ex:PersonShape a sh:NodeShape ;
+    sh:property ex:shiftConstraint ;
+    sh:targetClass ex:Person .
+
+ex:SensorShape a sh:NodeShape ;
+    sh:property ex:mountedConstraint,
+        ex:periodConstraint ;
+    sh:targetClass ex:Sensor .
+
+ex:TrayShape a sh:NodeShape ;
+    sh:property ex:dayConstraint,
+        ex:deltaConstraint,
+        ex:greenConstraint,
+        ex:imageOKConstraint,
+        ex:limitConstraint,
+        ex:percentConstraint,
+        ex:profileConstraint,
+        ex:reviewedConstraint,
+        ex:riskConstraint,
+        ex:shelfConstraint ;
+    sh:targetClass ex:Tray .
+
+ex:cropConstraint sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path ex:crop .
+
+ex:dayConstraint sh:datatype xsd:integer ;
+    sh:maxCount 1 ;
+    sh:maxInclusive 60 ;
+    sh:minCount 1 ;
+    sh:minInclusive 0 ;
+    sh:path ex:day .
+
+ex:deltaConstraint sh:datatype xsd:decimal ;
+    sh:maxCount 1 ;
+    sh:maxInclusive 1.0 ;
+    sh:minCount 0 ;
+    sh:minInclusive -1.0 ;
+    sh:path ex:delta .
+
+ex:deviceCodeConstraint sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 0 ;
+    sh:path ex:deviceCode .
+
+ex:greenConstraint sh:datatype xsd:decimal ;
+    sh:maxCount 1 ;
+    sh:maxInclusive 1.0 ;
+    sh:minCount 0 ;
+    sh:minInclusive 0.0 ;
+    sh:path ex:green .
+
+ex:imageOKConstraint sh:datatype xsd:boolean ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path ex:imageOK .
+
+ex:limitConstraint sh:datatype xsd:decimal ;
+    sh:maxCount 1 ;
+    sh:maxInclusive 1.0 ;
+    sh:minCount 1 ;
+    sh:minInclusive 0.0 ;
+    sh:path ex:limit .
+
+ex:mountedConstraint sh:class ex:Tray ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path ex:mounted .
+
+ex:observedConstraint sh:class ex:Tray ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path ex:observed .
+
+ex:percentConstraint sh:datatype xsd:decimal ;
+    sh:maxCount 1 ;
+    sh:maxInclusive 100.0 ;
+    sh:minCount 0 ;
+    sh:minInclusive 0.0 ;
+    sh:path ex:percent .
+
+ex:periodConstraint sh:datatype xsd:integer ;
+    sh:maxCount 1 ;
+    sh:maxInclusive 86400 ;
+    sh:minCount 1 ;
+    sh:minInclusive 1 ;
+    sh:path ex:period .
+
+ex:profileConstraint sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 0 ;
+    sh:path ex:profile .
+
+ex:readingConstraint sh:datatype xsd:decimal ;
+    sh:maxCount 1 ;
+    sh:maxInclusive 100.0 ;
+    sh:minCount 1 ;
+    sh:minInclusive 0.0 ;
+    sh:path ex:reading .
+
+ex:reviewedConstraint sh:datatype xsd:boolean ;
+    sh:maxCount 1 ;
+    sh:minCount 0 ;
+    sh:path ex:reviewed .
+
+ex:riskConstraint sh:datatype xsd:boolean ;
+    sh:maxCount 1 ;
+    sh:minCount 0 ;
+    sh:path ex:risk .
+
+ex:shelfConstraint sh:class ex:Shelf ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path ex:shelf .
+
+ex:shiftConstraint sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 0 ;
+    sh:path ex:shift .
+
+ex:stationConstraint sh:class ex:Shelf ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path ex:station .
+
+ex:unitConstraint sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path ex:unit .
+

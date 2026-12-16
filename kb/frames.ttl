@@ -1,0 +1,649 @@
+@prefix b: <https://sprout.local/biz#> .
+@prefix ex: <https://sprout.local/kb#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:Alert a owl:Class ;
+    rdfs:label "Предупреждение"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:Alert ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "class" .
+
+ex:Cam1 a ex:Camera ;
+    rdfs:label "Камера IMX179"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:Cam1 ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:deviceCode "IMX179" ;
+    ex:kind "instance" ;
+    ex:station ex:Shelf2 .
+
+ex:Code a owl:Class ;
+    rdfs:label "Идентификатор"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:Code ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "class" .
+
+ex:Concern a ex:Situation ;
+    rdfs:label "Риск отклонения"@ru ;
+    ex:atypical false ;
+    ex:author "SproutLens" ;
+    ex:concept b:Concern ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "situation" .
+
+ex:Decision a owl:Class ;
+    rdfs:label "Рекомендация"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:Decision ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "class" .
+
+ex:Eng1 a ex:Engineer ;
+    rdfs:label "Дежурный инженер"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:Eng1 ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "instance" .
+
+ex:Engine a owl:Class ;
+    rdfs:label "Механизм вывода"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:Engine ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "class" .
+
+ex:Log7 a ex:Log ;
+    rdfs:label "Запись P2-07"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:Log7 ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "instance" .
+
+ex:Mask7 a ex:Mask ;
+    rdfs:label "Маска P2-07"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:Mask7 ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "instance" .
+
+ex:Missing a ex:Situation ;
+    rdfs:label "Непригодный кадр"@ru ;
+    ex:atypical true ;
+    ex:author "SproutLens" ;
+    ex:concept b:Missing ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "situation" .
+
+ex:Model1 a ex:Fusion ;
+    rdfs:label "XGBoost · прогноз"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:Model1 ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "instance" .
+
+ex:Normal a ex:Situation ;
+    rdfs:label "Штатное состояние"@ru ;
+    ex:atypical false ;
+    ex:author "SproutLens" ;
+    ex:concept b:Normal ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "situation" .
+
+ex:Obs7 a ex:Observation ;
+    rdfs:label "Наблюдение P2-07"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:Obs7 ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "instance" ;
+    ex:observed ex:P2_07 .
+
+ex:Op1 a ex:Operator ;
+    rdfs:label "Оператор смены А"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:Op1 ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "instance" .
+
+ex:P1_01 a ex:PeaTray ;
+    rdfs:label "Лоток P1-01"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:P1_01 ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:day 4 ;
+    ex:delta 0.12 ;
+    ex:green 0.28 ;
+    ex:imageOK true ;
+    ex:kind "instance" ;
+    ex:risk false ;
+    ex:shelf ex:Shelf1 .
+
+ex:P2_09 a ex:PeaTray ;
+    rdfs:label "Лоток P2-09"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:P2_09 ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:day 7 ;
+    ex:delta 0.02 ;
+    ex:green 0.52 ;
+    ex:imageOK false ;
+    ex:kind "instance" ;
+    ex:risk false ;
+    ex:shelf ex:Shelf2 .
+
+ex:Pic7 a ex:Image ;
+    rdfs:label "Снимок P2-07"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:Pic7 ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "instance" .
+
+ex:RH1 a ex:Hygrometer ;
+    rdfs:label "BME280 · канал RH-1"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:RH1 ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "instance" ;
+    ex:mounted ex:P2_07 ;
+    ex:reading 65.0 .
+
+ex:RH2 a ex:Hygrometer ;
+    rdfs:label "Канал RH-2"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:RH2 ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "instance" ;
+    ex:mounted ex:P2_08 ;
+    ex:reading 86.0 .
+
+ex:Rack1 a ex:Rack ;
+    rdfs:label "Стеллаж 1"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:Rack1 ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "instance" .
+
+ex:Reading a owl:Class ;
+    rdfs:label "Показание"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:Reading ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "class" .
+
+ex:Store a owl:Class ;
+    rdfs:label "Архив наблюдений"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:Store ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "class" .
+
+ex:System a owl:Class ;
+    rdfs:label "SproutLens"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:System ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "class" .
+
+ex:Time a owl:Class ;
+    rdfs:label "Момент осмотра"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:Time ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "class" .
+
+ex:Unit a owl:Class ;
+    rdfs:label "Единица измерения"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:Unit ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "class" .
+
+ex:Vision1 a ex:Vision ;
+    rdfs:label "YOLO11-Seg и U-Net"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:Vision1 ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "instance" .
+
+ex:Window7 a ex:Window ;
+    rdfs:label "Окно P2-07"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:Window7 ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "instance" .
+
+ex:author a owl:AnnotationProperty .
+
+ex:concept a owl:AnnotationProperty .
+
+ex:created a owl:AnnotationProperty .
+
+ex:defaultFor a owl:AnnotationProperty .
+
+ex:ifNeeded a owl:AnnotationProperty .
+
+ex:inheritance a owl:AnnotationProperty .
+
+ex:kind a owl:AnnotationProperty .
+
+ex:onAdded a owl:AnnotationProperty .
+
+ex:onRemoved a owl:AnnotationProperty .
+
+ex:rel_about a owl:ObjectProperty ;
+    rdfs:label "описывает"@ru ;
+    ex:mirror b:about .
+
+ex:rel_actor a owl:ObjectProperty ;
+    rdfs:label "участник события"@ru ;
+    ex:mirror b:actor .
+
+ex:rel_at a owl:ObjectProperty ;
+    rdfs:label "время события"@ru ;
+    ex:mirror b:at .
+
+ex:rel_automates a owl:ObjectProperty ;
+    rdfs:label "автоматизирует"@ru ;
+    ex:mirror b:automates .
+
+ex:rel_before a owl:ObjectProperty ;
+    rdfs:label "предшествует"@ru ;
+    ex:mirror b:before .
+
+ex:rel_causes a owl:ObjectProperty ;
+    rdfs:label "вызывает"@ru ;
+    ex:mirror b:causes .
+
+ex:rel_does a owl:ObjectProperty ;
+    rdfs:label "выполняет"@ru ;
+    ex:mirror b:does .
+
+ex:rel_goal a owl:ObjectProperty ;
+    rdfs:label "направлен на"@ru ;
+    ex:mirror b:goal .
+
+ex:rel_governs a owl:ObjectProperty ;
+    rdfs:label "регламентирует"@ru ;
+    ex:mirror b:governs .
+
+ex:rel_has a owl:ObjectProperty ;
+    rdfs:label "имеет свойство"@ru ;
+    ex:mirror b:has .
+
+ex:rel_located a owl:ObjectProperty ;
+    rdfs:label "расположен в"@ru ;
+    ex:mirror b:located .
+
+ex:rel_makes a owl:ObjectProperty ;
+    rdfs:label "создаёт"@ru ;
+    ex:mirror b:makes .
+
+ex:rel_part a owl:ObjectProperty ;
+    rdfs:label "входит в"@ru ;
+    ex:mirror b:part .
+
+ex:rel_result a owl:ObjectProperty ;
+    rdfs:label "итог события"@ru ;
+    ex:mirror b:result .
+
+ex:rel_target a owl:ObjectProperty ;
+    rdfs:label "объект события"@ru ;
+    ex:mirror b:target .
+
+ex:rel_targetOf a owl:ObjectProperty ;
+    rdfs:label "контролирует"@ru ;
+    ex:mirror b:targetOf .
+
+ex:rel_uses a owl:ObjectProperty ;
+    rdfs:label "использует"@ru ;
+    ex:mirror b:uses .
+
+ex:AirSensor a owl:Class ;
+    rdfs:label "Датчик воздуха"@ru ;
+    rdfs:subClassOf ex:Sensor ;
+    ex:author "SproutLens" ;
+    ex:concept b:AirSensor ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "class" .
+
+ex:Camera a owl:Class ;
+    rdfs:label "Камера"@ru ;
+    rdfs:subClassOf ex:Equipment ;
+    ex:author "SproutLens" ;
+    ex:concept b:Camera ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "class" ;
+    ex:slot ex:station .
+
+ex:Engineer a owl:Class ;
+    rdfs:label "Инженер"@ru ;
+    rdfs:subClassOf ex:Person ;
+    ex:author "SproutLens" ;
+    ex:concept b:Engineer ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "role" .
+
+ex:Fusion a owl:Class ;
+    rdfs:label "Прогнозирование"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:Fusion ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "class" .
+
+ex:Image a owl:Class ;
+    rdfs:label "Снимок"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:Image ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "class" .
+
+ex:Log a owl:Class ;
+    rdfs:label "Журнал обхода"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:Log ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "class" .
+
+ex:Mask a owl:Class ;
+    rdfs:label "Маска"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:Mask ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "class" .
+
+ex:Observation a owl:Class ;
+    rdfs:label "Наблюдение"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:Observation ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "class" ;
+    ex:slot ex:observed .
+
+ex:Operator a owl:Class ;
+    rdfs:label "Оператор"@ru ;
+    rdfs:subClassOf ex:Person ;
+    ex:author "SproutLens" ;
+    ex:concept b:Operator ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "role" .
+
+ex:P2_08 a ex:PeaTray ;
+    rdfs:label "Лоток P2-08"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:P2_08 ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:day 6 ;
+    ex:delta 0.01 ;
+    ex:green 0.42 ;
+    ex:imageOK true ;
+    ex:kind "instance" ;
+    ex:risk true ;
+    ex:shelf ex:Shelf2 .
+
+ex:Rack a owl:Class ;
+    rdfs:label "Стеллаж"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:Rack ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "class" .
+
+ex:Sensor a owl:Class ;
+    rdfs:label "Датчик"@ru ;
+    rdfs:subClassOf ex:Equipment ;
+    ex:author "SproutLens" ;
+    ex:concept b:Sensor ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "class" ;
+    ex:period 2 ;
+    ex:slot ex:mounted,
+        ex:period .
+
+ex:Shelf1 a ex:Shelf ;
+    rdfs:label "Полка 1"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:Shelf1 ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "instance" .
+
+ex:Vision a owl:Class ;
+    rdfs:label "Анализ изображений"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:Vision ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "class" .
+
+ex:Window a owl:Class ;
+    rdfs:label "Окно телеметрии"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:Window ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "class" .
+
+ex:crop a owl:DatatypeProperty ;
+    rdfs:label "Культура"@ru ;
+    rdfs:range xsd:string ;
+    ex:inheritance "S" ;
+    ex:onAdded "infer" ;
+    ex:onRemoved "references" .
+
+ex:day a owl:DatatypeProperty ;
+    rdfs:label "День цикла"@ru ;
+    rdfs:range xsd:integer ;
+    ex:inheritance "U" ;
+    ex:onAdded "infer" ;
+    ex:onRemoved "references" .
+
+ex:delta a owl:DatatypeProperty ;
+    rdfs:label "Прогноз за сутки"@ru ;
+    rdfs:range xsd:decimal ;
+    ex:inheritance "U" ;
+    ex:onAdded "infer" ;
+    ex:onRemoved "references" .
+
+ex:deviceCode a owl:DatatypeProperty ;
+    rdfs:label "Инвентарный код"@ru ;
+    rdfs:range xsd:string ;
+    ex:inheritance "U" ;
+    ex:onAdded "infer" ;
+    ex:onRemoved "references" .
+
+ex:green a owl:DatatypeProperty ;
+    rdfs:label "Зелёное покрытие"@ru ;
+    rdfs:range xsd:decimal ;
+    ex:inheritance "R" ;
+    ex:onAdded "infer" ;
+    ex:onRemoved "references" .
+
+ex:imageOK a owl:DatatypeProperty ;
+    rdfs:label "Кадр пригоден"@ru ;
+    rdfs:range xsd:boolean ;
+    ex:inheritance "U" ;
+    ex:onAdded "infer" ;
+    ex:onRemoved "references" .
+
+ex:limit a owl:DatatypeProperty ;
+    rdfs:label "Порог покрытия"@ru ;
+    rdfs:range xsd:decimal ;
+    ex:inheritance "R" ;
+    ex:onAdded "infer" ;
+    ex:onRemoved "references" .
+
+ex:mounted a owl:ObjectProperty ;
+    rdfs:label "Контролирует лоток"@ru ;
+    rdfs:range ex:Tray ;
+    ex:inheritance "U" ;
+    ex:mirror b:targetOf ;
+    ex:onAdded "infer" ;
+    ex:onRemoved "references" .
+
+ex:observed a owl:ObjectProperty ;
+    rdfs:label "Объект наблюдения"@ru ;
+    rdfs:range ex:Tray ;
+    ex:inheritance "U" ;
+    ex:mirror b:about ;
+    ex:onAdded "infer" ;
+    ex:onRemoved "references" .
+
+ex:percent a owl:DatatypeProperty ;
+    rdfs:label "Покрытие в процентах"@ru ;
+    rdfs:range xsd:decimal ;
+    ex:ifNeeded "coverage_percent" ;
+    ex:inheritance "U" ;
+    ex:onAdded "infer" ;
+    ex:onRemoved "references" .
+
+ex:period a owl:DatatypeProperty ;
+    rdfs:label "Период, с"@ru ;
+    rdfs:range xsd:integer ;
+    ex:inheritance "O" ;
+    ex:onAdded "infer" ;
+    ex:onRemoved "references" .
+
+ex:profile a owl:DatatypeProperty ;
+    rdfs:label "Профиль осмотра"@ru ;
+    rdfs:range xsd:string ;
+    ex:inheritance "O" ;
+    ex:onAdded "infer" ;
+    ex:onRemoved "references" .
+
+ex:reading a owl:DatatypeProperty ;
+    rdfs:label "Влажность, %"@ru ;
+    rdfs:range xsd:decimal ;
+    ex:inheritance "R" ;
+    ex:onAdded "infer" ;
+    ex:onRemoved "references" .
+
+ex:reviewed a owl:DatatypeProperty ;
+    rdfs:label "Осмотр подтверждён"@ru ;
+    rdfs:range xsd:boolean ;
+    ex:inheritance "U" ;
+    ex:onAdded "infer" ;
+    ex:onRemoved "references" .
+
+ex:risk a owl:DatatypeProperty ;
+    rdfs:label "Видимое отклонение"@ru ;
+    rdfs:range xsd:boolean ;
+    ex:inheritance "U" ;
+    ex:onAdded "infer" ;
+    ex:onRemoved "references" .
+
+ex:shelf a owl:ObjectProperty ;
+    rdfs:label "Полка"@ru ;
+    rdfs:range ex:Shelf ;
+    ex:inheritance "U" ;
+    ex:mirror b:located ;
+    ex:onAdded "infer" ;
+    ex:onRemoved "references" .
+
+ex:shift a owl:DatatypeProperty ;
+    rdfs:label "Смена"@ru ;
+    rdfs:range xsd:string ;
+    ex:inheritance "O" ;
+    ex:onAdded "infer" ;
+    ex:onRemoved "references" .
+
+ex:station a owl:ObjectProperty ;
+    rdfs:label "Место съёмки"@ru ;
+    rdfs:range ex:Shelf ;
+    ex:inheritance "U" ;
+    ex:mirror b:located ;
+    ex:onAdded "infer" ;
+    ex:onRemoved "references" .
+
+ex:unit a owl:DatatypeProperty ;
+    rdfs:label "Единица"@ru ;
+    rdfs:range xsd:string ;
+    ex:inheritance "S" ;
+    ex:onAdded "infer" ;
+    ex:onRemoved "references" .
+
+ex:Equipment a owl:Class ;
+    rdfs:label "Оборудование"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:Equipment ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "class" ;
+    ex:slot ex:deviceCode .
+
+ex:Hygrometer a owl:Class ;
+    rdfs:label "Датчик влажности"@ru ;
+    rdfs:subClassOf ex:AirSensor ;
+    ex:author "SproutLens" ;
+    ex:concept b:Hygrometer ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "class" ;
+    ex:slot ex:reading,
+        ex:unit ;
+    ex:unit "%" .
+
+ex:P2_07 a ex:PeaTray ;
+    rdfs:label "Лоток P2-07"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:P2_07 ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:day 9 ;
+    ex:delta 0.03 ;
+    ex:green 0.76 ;
+    ex:imageOK true ;
+    ex:kind "instance" ;
+    ex:risk false ;
+    ex:shelf ex:Shelf2 .
+
+ex:Person a owl:Class ;
+    rdfs:label "Участник"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:Person ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "role" ;
+    ex:shift "А" ;
+    ex:slot ex:shift .
+
+ex:Tray a owl:Class ;
+    rdfs:label "Лоток"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:Tray ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "class" ;
+    ex:limit 0.70 ;
+    ex:profile "Обычный" ;
+    ex:slot ex:day,
+        ex:delta,
+        ex:green,
+        ex:imageOK,
+        ex:limit,
+        ex:percent,
+        ex:profile,
+        ex:reviewed,
+        ex:risk,
+        ex:shelf .
+
+ex:PeaTray a owl:Class ;
+    rdfs:label "Лоток гороха"@ru ;
+    rdfs:subClassOf ex:Tray ;
+    ex:author "SproutLens" ;
+    ex:concept b:PeaTray ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:crop "Горох" ;
+    ex:kind "class" ;
+    ex:slot ex:crop .
+
+ex:Shelf a owl:Class ;
+    rdfs:label "Полка"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:Shelf ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "class" .
+
+ex:Shelf2 a ex:Shelf ;
+    rdfs:label "Полка 2"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:Shelf2 ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "instance" .
+
+
+ex:rhMax a owl:DatatypeProperty ; rdfs:range xsd:decimal ; rdfs:label "Максимум RH"@ru .
+ex:rhFrom a owl:ObjectProperty ; rdfs:range ex:Hygrometer ; rdfs:label "Источник максимума"@ru .
