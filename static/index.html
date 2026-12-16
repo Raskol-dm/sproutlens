@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SproutLens · База знаний</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <script defer src="/static/vis.js"></script>
+    <script defer src="/static/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="34" height="34" viewBox="0 0 38 38" fill="none">
+          <rect x="1" y="1" width="36" height="36" rx="11" fill="#154f3b" />
+          <path
+            d="M18 29V17Q20 9 29 9Q29 19 18 19M18 24Q7 24 8 14Q18 14 18 24"
+            stroke="#ddf4bd"
+            stroke-width="2.3"
+            stroke-linejoin="round"
+          /></svg
+        >SproutLens
+      </div>
+      <nav id="nav"></nav>
+      <div class="user">
+        <span>Автор</span
+        ><input id="author" value="Оператор" aria-label="Автор" />
+      </div>
+    </header>
+    <div id="error" hidden></div>
+    <div id="layout">
+      <main id="main">Загружаю графы…</main>
+      <aside id="panel"></aside>
+    </div>
+    <dialog id="dlg"><div id="form"></div></dialog>
+    <div id="busy" hidden>Обновление графа…</div>
+  </body>
+</html>

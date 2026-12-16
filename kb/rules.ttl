@@ -231,7 +231,7 @@ ex:R21 a ex:Rule ;
 }""" ;
     ex:postAction "log_event" ;
     ex:precondition "imageOK = true" ;
-    ex:priority 81 ;
+    ex:priority 87 ;
     ex:scope ex:Tray ;
     ex:source b:RiskPolicy .
 

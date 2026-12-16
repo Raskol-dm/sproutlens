@@ -178,3 +178,4 @@ ex:moveR03 ex:whenAction "repeat" .
 ex:moveR16 ex:whenAction "watch" .
 ex:moveR17 ex:whenAction "review" .
 ex:moveR19 ex:whenAction "record" .
+ex:S3 ex:transition ex:moveR03 .
