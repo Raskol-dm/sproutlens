@@ -1,0 +1,300 @@
+@prefix b: <https://sprout.local/biz#> .
+@prefix ex: <https://sprout.local/kb#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:R01 a ex:Rule ;
+    rdfs:label "Брак кадра"@ru ;
+    ex:core """INSERT { ?x ex:bad "yes" } WHERE {
+  ?x a ex:Tray . ?x ex:imageOK false .
+}""" ;
+    ex:postAction "log_event" ;
+    ex:precondition "imageOK = false" ;
+    ex:priority 85 ;
+    ex:scope ex:Tray ;
+    ex:source b:DataPolicy .
+
+ex:R02 a ex:Rule ;
+    rdfs:label "Назначить пересъёмку"@ru ;
+    ex:core """INSERT { ?x ex:task "retry" } WHERE {
+  ?x a ex:Tray . ?x ex:imageOK false . ?x ex:bad "yes" .
+}""" ;
+    ex:postAction "log_event" ;
+    ex:precondition "imageOK = false" ;
+    ex:priority 84 ;
+    ex:scope ex:Tray ;
+    ex:source b:DataPolicy .
+
+ex:R03 a ex:Rule ;
+    rdfs:label "Инженеру повторить съёмку"@ru ;
+    ex:core """INSERT { ?x ex:action "repeat" } WHERE {
+  ?x a ex:Tray . ?x ex:imageOK false . ?x ex:task "retry" .
+}""" ;
+    ex:postAction "log_event" ;
+    ex:precondition "imageOK = false" ;
+    ex:priority 100 ;
+    ex:scope ex:Tray ;
+    ex:source b:DataPolicy .
+
+ex:R04 a ex:Rule ;
+    rdfs:label "Достаточное покрытие"@ru ;
+    ex:core """INSERT { ?x ex:dense "yes" } WHERE {
+  ?x a ex:Tray . ?x ex:imageOK true . ?x ex:green ?green . ?x ex:limit ?limit . FILTER (?green >= ?limit)
+}""" ;
+    ex:postAction "log_event" ;
+    ex:precondition "imageOK = true" ;
+    ex:priority 50 ;
+    ex:scope ex:Tray ;
+    ex:source b:ReviewPolicy .
+
+ex:R05 a ex:Rule ;
+    rdfs:label "Подходящий день осмотра"@ru ;
+    ex:core """INSERT { ?x ex:stage "late" } WHERE {
+  ?x a ex:Tray . ?x ex:imageOK true . ?x ex:dense "yes" . ?x ex:day ?day . FILTER (?day >= 8)
+}""" ;
+    ex:postAction "log_event" ;
+    ex:precondition "imageOK = true" ;
+    ex:priority 51 ;
+    ex:scope ex:Tray ;
+    ex:source b:ReviewPolicy .
+
+ex:R06 a ex:Rule ;
+    rdfs:label "Кандидат на проверку"@ru ;
+    ex:core """INSERT { ?x ex:candidate "yes" } WHERE {
+  ?x a ex:Tray . ?x ex:imageOK true . ?x ex:stage "late" . ?x ex:risk false .
+}""" ;
+    ex:postAction "log_event" ;
+    ex:precondition "imageOK = true" ;
+    ex:priority 55 ;
+    ex:scope ex:Tray ;
+    ex:source b:ReviewPolicy .
+
+ex:R07 a ex:Rule ;
+    rdfs:label "Высокая влажность"@ru ;
+    ex:core """INSERT { ?x ex:humid "yes" } WHERE {
+  ?x a ex:Tray . ?x ex:imageOK true . ?x ex:rhMax ?rhMax . FILTER (?rhMax >= 80)
+}""" ;
+    ex:postAction "log_event" ;
+    ex:precondition "imageOK = true" ;
+    ex:priority 80 ;
+    ex:scope ex:Tray ;
+    ex:source b:RiskPolicy .
+
+ex:R08 a ex:Rule ;
+    rdfs:label "Проверить воздух"@ru ;
+    ex:core """INSERT { ?x ex:issue "air" } WHERE {
+  ?x a ex:Tray . ?x ex:imageOK true . ?x ex:humid "yes" .
+}""" ;
+    ex:postAction "log_event" ;
+    ex:precondition "imageOK = true" ;
+    ex:priority 83 ;
+    ex:scope ex:Tray ;
+    ex:source b:RiskPolicy .
+
+ex:R09 a ex:Rule ;
+    rdfs:label "Проверить видимое отклонение"@ru ;
+    ex:core """INSERT { ?x ex:issue "visual" } WHERE {
+  ?x a ex:Tray . ?x ex:imageOK true . ?x ex:risk true .
+}""" ;
+    ex:postAction "log_event" ;
+    ex:precondition "imageOK = true" ;
+    ex:priority 89 ;
+    ex:scope ex:Tray ;
+    ex:source b:RiskPolicy .
+
+ex:R10 a ex:Rule ;
+    rdfs:label "Привлечь оператора"@ru ;
+    ex:core """INSERT { ?x ex:action "inspect" } WHERE {
+  ?x a ex:Tray . ?x ex:imageOK true . ?x ex:issue ?issue .
+}""" ;
+    ex:postAction "log_event" ;
+    ex:precondition "imageOK = true" ;
+    ex:priority 90 ;
+    ex:scope ex:Tray ;
+    ex:source b:RiskPolicy .
+
+ex:R11 a ex:Rule ;
+    rdfs:label "Неполное покрытие"@ru ;
+    ex:core """INSERT { ?x ex:sparse "yes" } WHERE {
+  ?x a ex:Tray . ?x ex:imageOK true . ?x ex:green ?green . ?x ex:limit ?limit . FILTER (?green < ?limit)
+}""" ;
+    ex:postAction "log_event" ;
+    ex:precondition "imageOK = true" ;
+    ex:priority 41 ;
+    ex:scope ex:Tray ;
+    ex:source b:ForecastPolicy .
+
+ex:R12 a ex:Rule ;
+    rdfs:label "Малый прирост"@ru ;
+    ex:core """INSERT { ?x ex:slow "yes" } WHERE {
+  ?x a ex:Tray . ?x ex:imageOK true . ?x ex:delta ?delta . FILTER (?delta <= 0.02)
+}""" ;
+    ex:postAction "log_event" ;
+    ex:precondition "imageOK = true" ;
+    ex:priority 42 ;
+    ex:scope ex:Tray ;
+    ex:source b:ForecastPolicy .
+
+ex:R13 a ex:Rule ;
+    rdfs:label "Замедление при неполном покрытии"@ru ;
+    ex:core """INSERT { ?x ex:weak "yes" } WHERE {
+  ?x a ex:Tray . ?x ex:imageOK true . ?x ex:sparse "yes" . ?x ex:slow "yes" .
+}""" ;
+    ex:postAction "log_event" ;
+    ex:precondition "imageOK = true" ;
+    ex:priority 48 ;
+    ex:scope ex:Tray ;
+    ex:source b:ForecastPolicy .
+
+ex:R14 a ex:Rule ;
+    rdfs:label "Проверить динамику"@ru ;
+    ex:core """INSERT { ?x ex:issue "growth" } WHERE {
+  ?x a ex:Tray . ?x ex:imageOK true . ?x ex:weak "yes" .
+}""" ;
+    ex:postAction "log_event" ;
+    ex:precondition "imageOK = true" ;
+    ex:priority 72 ;
+    ex:scope ex:Tray ;
+    ex:source b:ForecastPolicy .
+
+ex:R15 a ex:Rule ;
+    rdfs:label "Допустить снимок к разбору"@ru ;
+    ex:core """INSERT { ?x ex:accepted "yes" } WHERE {
+  ?x a ex:Tray . ?x ex:imageOK true . ?x ex:day ?day . FILTER (?day >= 0)
+}""" ;
+    ex:postAction "log_event" ;
+    ex:precondition "imageOK = true" ;
+    ex:priority 25 ;
+    ex:scope ex:Tray ;
+    ex:source b:DataPolicy .
+
+ex:R16 a ex:Rule ;
+    rdfs:label "Продолжить наблюдение"@ru ;
+    ex:core """INSERT { ?x ex:action "watch" } WHERE {
+  ?x a ex:Tray . ?x ex:imageOK true . ?x ex:accepted "yes" .
+}""" ;
+    ex:postAction "log_event" ;
+    ex:precondition "imageOK = true" ;
+    ex:priority 10 ;
+    ex:scope ex:Tray ;
+    ex:source b:DataPolicy .
+
+ex:R17 a ex:Rule ;
+    rdfs:label "Проверить перед срезкой"@ru ;
+    ex:core """INSERT { ?x ex:action "review" } WHERE {
+  ?x a ex:Tray . ?x ex:imageOK true . ?x ex:candidate "yes" .
+}""" ;
+    ex:postAction "log_event" ;
+    ex:precondition "imageOK = true" ;
+    ex:priority 60 ;
+    ex:scope ex:Tray ;
+    ex:source b:ReviewPolicy .
+
+ex:R18 a ex:Rule ;
+    rdfs:label "Подтверждение осмотра"@ru ;
+    ex:core """INSERT { ?x ex:verified "yes" } WHERE {
+  ?x a ex:Tray . ?x ex:imageOK true . ?x ex:candidate "yes" . ?x ex:reviewed true .
+}""" ;
+    ex:postAction "log_event" ;
+    ex:precondition "imageOK = true" ;
+    ex:priority 65 ;
+    ex:scope ex:Tray ;
+    ex:source b:ReviewPolicy .
+
+ex:R19 a ex:Rule ;
+    rdfs:label "Записать результат проверки"@ru ;
+    ex:core """INSERT { ?x ex:action "record" } WHERE {
+  ?x a ex:Tray . ?x ex:imageOK true . ?x ex:verified "yes" .
+}""" ;
+    ex:postAction "log_event" ;
+    ex:precondition "imageOK = true" ;
+    ex:priority 70 ;
+    ex:scope ex:Tray ;
+    ex:source b:ReviewPolicy .
+
+ex:R20 a ex:Rule ;
+    rdfs:label "Оператор запросил проверку"@ru ;
+    ex:core """INSERT { ?x ex:issue "doubt" } WHERE {
+  ?x a ex:Tray . ?x ex:imageOK true . ?x ex:reviewed false .
+}""" ;
+    ex:postAction "log_event" ;
+    ex:precondition "imageOK = true" ;
+    ex:priority 88 ;
+    ex:scope ex:Tray ;
+    ex:source b:RiskPolicy .
+
+ex:R21 a ex:Rule ;
+    rdfs:label "Перепроверить пик влажности"@ru ;
+    ex:core """INSERT { ?x ex:issue "critical" } WHERE {
+  ?x a ex:Tray . ?x ex:imageOK true . ?x ex:rhMax ?rhMax . FILTER (?rhMax >= 90)
+}""" ;
+    ex:postAction "log_event" ;
+    ex:precondition "imageOK = true" ;
+    ex:priority 81 ;
+    ex:scope ex:Tray ;
+    ex:source b:RiskPolicy .
+
+ex:R22 a ex:Rule ;
+    rdfs:label "Положительная динамика"@ru ;
+    ex:core """INSERT { ?x ex:rising "yes" } WHERE {
+  ?x a ex:Tray . ?x ex:imageOK true . ?x ex:delta ?delta . FILTER (?delta > 0.02)
+}""" ;
+    ex:postAction "log_event" ;
+    ex:precondition "imageOK = true" ;
+    ex:priority 44 ;
+    ex:scope ex:Tray ;
+    ex:source b:ForecastPolicy .
+
+ex:accepted a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+ex:action a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+ex:bad a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+ex:candidate a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+ex:dense a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+ex:humid a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+ex:inspect ex:message "Оператору осмотреть лоток и проверить условия" .
+
+ex:issue a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+ex:record ex:message "Оператору внести результат осмотра" .
+
+ex:repeat ex:message "Инженеру повторить съёмку" .
+
+ex:review ex:message "Оператору проверить лоток перед срезкой" .
+
+ex:rising a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+ex:slow a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+ex:sparse a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+ex:stage a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+ex:task a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+ex:verified a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+ex:watch ex:message "Оператору продолжить наблюдение" .
+
+ex:weak a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+

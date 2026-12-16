@@ -1,0 +1,180 @@
+@prefix b: <https://sprout.local/biz#> .
+@prefix ex: <https://sprout.local/kb#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:Round a ex:Scenario ;
+    rdfs:label "Обход лотка"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:Monitor ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:firstScene ex:S1 ;
+    ex:kind "scenario" .
+
+ex:Run a owl:Class ;
+    rdfs:label "Прогон"@ru ;
+    rdfs:subClassOf ex:Scenario ;
+    ex:author "SproutLens" ;
+    ex:concept b:Monitor ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "schema" .
+
+ex:actionName a owl:DatatypeProperty .
+
+ex:answer a owl:DatatypeProperty .
+
+ex:byRule a owl:ObjectProperty .
+
+ex:current a owl:ObjectProperty .
+
+ex:firstScene a owl:ObjectProperty .
+
+ex:focus a owl:ObjectProperty .
+
+ex:nextScene a owl:ObjectProperty .
+
+ex:output a owl:DatatypeProperty .
+
+ex:requirement a owl:DatatypeProperty .
+
+ex:toScene a owl:ObjectProperty .
+
+ex:transition a owl:ObjectProperty .
+
+ex:Fault a ex:Scene ;
+    rdfs:label "Сбой съёмки"@ru ;
+    ex:actionName "Назначить повторную съёмку" ;
+    ex:atypical true ;
+    ex:author "SproutLens" ;
+    ex:concept b:Repeat ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "scene" ;
+    ex:nextScene ex:S5 ;
+    ex:output "task" ;
+    ex:requirement "Кадр непригоден" .
+
+ex:Manual a ex:Scene ;
+    rdfs:label "Внеплановый осмотр"@ru ;
+    ex:actionName "Уточнить причину риска" ;
+    ex:author "SproutLens" ;
+    ex:concept b:Inspect ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "scene" ;
+    ex:nextScene ex:S5 ;
+    ex:output "issue" ;
+    ex:requirement "Выбрана проверка" .
+
+ex:S1 a ex:Scene ;
+    rdfs:label "Регистрация"@ru ;
+    ex:actionName "Считать день и позицию" ;
+    ex:author "SproutLens" ;
+    ex:concept b:Visit ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "scene" ;
+    ex:nextScene ex:S2 ;
+    ex:output "day" ;
+    ex:requirement "Выбран лоток" .
+
+ex:S2 a ex:Scene ;
+    rdfs:label "Контроль кадра"@ru ;
+    ex:actionName "Уточнить пригодность кадра" ;
+    ex:author "SproutLens" ;
+    ex:concept b:Check ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "scene" ;
+    ex:nextScene ex:S3 ;
+    ex:output "imageOK" ;
+    ex:requirement "Есть номер дня" ;
+    ex:transition ex:moveR03 .
+
+ex:S3 a ex:Scene ;
+    rdfs:label "Выбор действия"@ru ;
+    ex:actionName "Разрешить конфликт рекомендаций" ;
+    ex:author "SproutLens" ;
+    ex:concept b:Estimate ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "scene" ;
+    ex:nextScene ex:S4 ;
+    ex:output "action" ;
+    ex:requirement "Кадр пригоден" ;
+    ex:transition ex:moveR10,
+        ex:moveR16,
+        ex:moveR17,
+        ex:moveR19 .
+
+ex:S6 a ex:Scene ;
+    rdfs:label "Запись в журнал"@ru ;
+    ex:actionName "Сохранить рекомендацию и основание" ;
+    ex:author "SproutLens" ;
+    ex:concept b:Record ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "scene" ;
+    ex:output "action" ;
+    ex:requirement "Получен комментарий" .
+
+ex:Situation a owl:Class ;
+    rdfs:label "Ситуация"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:Observation ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "schema" .
+
+ex:moveR03 ex:byRule ex:R03 ;
+    ex:toScene ex:Fault .
+
+ex:moveR10 ex:byRule ex:R10 ;
+    ex:toScene ex:Manual .
+
+ex:moveR16 ex:byRule ex:R16 ;
+    ex:toScene ex:S4 .
+
+ex:moveR17 ex:byRule ex:R17 ;
+    ex:toScene ex:S4 .
+
+ex:moveR19 ex:byRule ex:R19 ;
+    ex:toScene ex:S4 .
+
+ex:Scenario a owl:Class ;
+    rdfs:label "Сценарий"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:Monitor ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "schema" .
+
+ex:S5 a ex:Scene ;
+    rdfs:label "Ответ оператора"@ru ;
+    ex:actionName "Введите комментарий по лотку" ;
+    ex:author "SproutLens" ;
+    ex:concept b:Record ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "scene" ;
+    ex:nextScene ex:S6 ;
+    ex:output "answer" ;
+    ex:requirement "Известно действие" .
+
+ex:S4 a ex:Scene ;
+    rdfs:label "Плановая оценка"@ru ;
+    ex:actionName "Показать покрытие в процентах" ;
+    ex:author "SproutLens" ;
+    ex:concept b:Monitor ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "scene" ;
+    ex:nextScene ex:S5 ;
+    ex:output "percent" ;
+    ex:requirement "Выбрана плановая ветвь" .
+
+ex:Scene a owl:Class ;
+    rdfs:label "Сцена"@ru ;
+    rdfs:subClassOf ex:Situation ;
+    ex:author "SproutLens" ;
+    ex:concept b:Monitor ;
+    ex:created "2026-12-16"^^xsd:date ;
+    ex:kind "schema" .
+
+
+ex:moveR10 ex:whenAction "inspect" .
+ex:moveR03 ex:whenAction "repeat" .
+ex:moveR16 ex:whenAction "watch" .
+ex:moveR17 ex:whenAction "review" .
+ex:moveR19 ex:whenAction "record" .
