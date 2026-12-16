@@ -1,0 +1,575 @@
+@prefix b: <https://sprout.local/biz#> .
+@prefix ex: <https://sprout.local/kb#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+b:Cam1 rdfs:label "Камера IMX179"@ru ;
+    b:isa b:Camera ;
+    b:located b:Shelf2 ;
+    b:makes b:Pic7 ;
+    ex:definition "Конкретный объект типа «Камера» в учебном обходе." ;
+    ex:group b:F .
+
+b:Capture rdfs:label "Съёмка"@ru ;
+    b:before b:Localize ;
+    b:makes b:Image ;
+    b:part b:Monitor ;
+    b:uses b:Camera,
+        b:Tray ;
+    ex:definition "Получение снимка с привязкой к позиции." ;
+    ex:group b:P .
+
+b:DataPolicy rdfs:label "Контроль входов"@ru ;
+    b:governs b:Check,
+        b:Repeat ;
+    ex:definition "При непригодном кадре запрашивается новая съёмка." ;
+    ex:group b:N .
+
+b:Eng1 rdfs:label "Дежурный инженер"@ru ;
+    b:does b:Check ;
+    b:isa b:Engineer ;
+    ex:definition "Конкретный объект типа «Инженер» в учебном обходе." ;
+    ex:group b:R .
+
+b:ForecastPolicy rdfs:label "Контроль динамики"@ru ;
+    b:governs b:Estimate,
+        b:Fusion ;
+    ex:definition "Замедление прироста проверяют вместе с текущим покрытием." ;
+    ex:group b:N .
+
+b:Missing rdfs:label "Непригодный кадр"@ru ;
+    b:causes b:Repeat ;
+    ex:definition "Нет достоверного визуального наблюдения для оценки." ;
+    ex:group b:I .
+
+b:Model1 rdfs:label "XGBoost · прогноз"@ru ;
+    b:isa b:Fusion ;
+    b:uses b:Obs7 ;
+    ex:definition "Конкретный объект типа «Прогнозирование» в учебном обходе." ;
+    ex:group b:M .
+
+b:Normal rdfs:label "Штатное состояние"@ru ;
+    b:causes b:Record ;
+    ex:definition "Наблюдений достаточно для планового обхода." ;
+    ex:group b:I .
+
+b:P1_01 rdfs:label "Лоток P1-01"@ru ;
+    b:isa b:PeaTray ;
+    b:located b:Shelf1 ;
+    ex:definition "Конкретный объект типа «Лоток гороха» в учебном обходе." ;
+    ex:group b:F .
+
+b:P2_09 rdfs:label "Лоток P2-09"@ru ;
+    b:isa b:PeaTray ;
+    b:located b:Shelf2 ;
+    ex:definition "Конкретный объект типа «Лоток гороха» в учебном обходе." ;
+    ex:group b:F .
+
+b:RH1 rdfs:label "BME280 · канал RH-1"@ru ;
+    b:isa b:Hygrometer ;
+    b:targetOf b:P2_07 ;
+    ex:definition "Конкретный объект типа «Датчик влажности» в учебном обходе." ;
+    ex:group b:F .
+
+b:RH2 rdfs:label "Канал RH-2"@ru ;
+    b:isa b:Hygrometer ;
+    b:targetOf b:P2_08 ;
+    ex:definition "Конкретный объект типа «Датчик влажности» в учебном обходе." ;
+    ex:group b:F .
+
+b:ReviewPolicy rdfs:label "Проверка стадии"@ru ;
+    b:governs b:Estimate,
+        b:Record ;
+    ex:definition "Покрытие и возраст служат поводом для осмотра перед срезкой." ;
+    ex:group b:N .
+
+b:RiskPolicy rdfs:label "Приоритет риска"@ru ;
+    b:governs b:Engine,
+        b:Inspect ;
+    ex:definition "Выявленное отклонение важнее плановой оценки." ;
+    ex:group b:N .
+
+b:Store rdfs:label "Архив наблюдений"@ru ;
+    b:part b:System ;
+    b:uses b:Image,
+        b:Log,
+        b:Window ;
+    ex:definition "Хранилище истории снимков и телеметрии." ;
+    ex:group b:M .
+
+b:Vision1 rdfs:label "YOLO11-Seg и U-Net"@ru ;
+    b:isa b:Vision ;
+    b:makes b:Mask7 ;
+    b:uses b:Pic7 ;
+    ex:definition "Конкретный объект типа «Анализ изображений» в учебном обходе." ;
+    ex:group b:M .
+
+b:about rdfs:label "описывает"@ru ;
+    ex:domains "I" ;
+    ex:inverse "описан в" ;
+    ex:ranges "F" ;
+    ex:transitive false .
+
+b:actor rdfs:label "участник события"@ru ;
+    ex:domains "P" ;
+    ex:inverse "участвует в" ;
+    ex:ranges "R" ;
+    ex:transitive false .
+
+b:ako rdfs:label "является"@ru ;
+    ex:domains "RIFM" ;
+    ex:inverse "обобщает" ;
+    ex:ranges "RIFM" ;
+    ex:transitive true .
+
+b:at rdfs:label "время события"@ru ;
+    ex:domains "P" ;
+    ex:inverse "время для" ;
+    ex:ranges "I" ;
+    ex:transitive false .
+
+b:automates rdfs:label "автоматизирует"@ru ;
+    ex:domains "M" ;
+    ex:inverse "автоматизирован" ;
+    ex:ranges "P" ;
+    ex:transitive false .
+
+b:before rdfs:label "предшествует"@ru ;
+    ex:domains "P" ;
+    ex:inverse "следует за" ;
+    ex:ranges "P" ;
+    ex:transitive true .
+
+b:causes rdfs:label "вызывает"@ru ;
+    ex:domains "IPG" ;
+    ex:inverse "вызвано" ;
+    ex:ranges "IP" ;
+    ex:transitive false .
+
+b:does rdfs:label "выполняет"@ru ;
+    ex:domains "RM" ;
+    ex:inverse "исполняется" ;
+    ex:ranges "P" ;
+    ex:transitive false .
+
+b:goal rdfs:label "направлен на"@ru ;
+    ex:domains "PMR" ;
+    ex:inverse "достигается" ;
+    ex:ranges "G" ;
+    ex:transitive false .
+
+b:governs rdfs:label "регламентирует"@ru ;
+    ex:domains "N" ;
+    ex:inverse "регулируется" ;
+    ex:ranges "PM" ;
+    ex:transitive false .
+
+b:has rdfs:label "имеет свойство"@ru ;
+    ex:domains "FIMPR" ;
+    ex:inverse "характеризует" ;
+    ex:ranges "IG" ;
+    ex:transitive false .
+
+b:isa rdfs:label "экземпляр"@ru ;
+    ex:domains "RIFM" ;
+    ex:inverse "имеет экземпляр" ;
+    ex:ranges "RIFM" ;
+    ex:transitive false .
+
+b:located rdfs:label "расположен в"@ru ;
+    ex:domains "F" ;
+    ex:inverse "вмещает" ;
+    ex:ranges "F" ;
+    ex:transitive true .
+
+b:makes rdfs:label "создаёт"@ru ;
+    ex:domains "PFM" ;
+    ex:inverse "создаётся" ;
+    ex:ranges "I" ;
+    ex:transitive false .
+
+b:part rdfs:label "входит в"@ru ;
+    ex:domains "FMP" ;
+    ex:inverse "состоит из" ;
+    ex:ranges "FMP" ;
+    ex:transitive true .
+
+b:result rdfs:label "итог события"@ru ;
+    ex:domains "P" ;
+    ex:inverse "получен при" ;
+    ex:ranges "I" ;
+    ex:transitive false .
+
+b:target rdfs:label "объект события"@ru ;
+    ex:domains "P" ;
+    ex:inverse "объект контроля" ;
+    ex:ranges "F" ;
+    ex:transitive false .
+
+b:targetOf rdfs:label "контролирует"@ru ;
+    ex:domains "F" ;
+    ex:inverse "измеряется" ;
+    ex:ranges "F" ;
+    ex:transitive false .
+
+b:uses rdfs:label "использует"@ru ;
+    ex:domains "PRM" ;
+    ex:inverse "используется" ;
+    ex:ranges "FIMGP" ;
+    ex:transitive false .
+
+b:AirSensor rdfs:label "Датчик воздуха"@ru ;
+    b:ako b:Sensor ;
+    b:has b:Humidity ;
+    ex:definition "Измеритель параметров воздуха возле лотка." ;
+    ex:group b:F .
+
+b:Concern rdfs:label "Риск отклонения"@ru ;
+    b:causes b:Alert,
+        b:Inspect ;
+    ex:definition "Состояние, требующее ручной проверки." ;
+    ex:group b:I .
+
+b:Engine rdfs:label "Механизм вывода"@ru ;
+    b:automates b:Check,
+        b:Estimate ;
+    b:part b:System ;
+    b:uses b:Observation ;
+    ex:definition "Модуль применения правил к рабочим фактам." ;
+    ex:group b:M .
+
+b:Engineer rdfs:label "Инженер"@ru ;
+    b:ako b:Person ;
+    b:does b:Check,
+        b:Read,
+        b:Repeat ;
+    b:goal b:Quality ;
+    b:uses b:Window ;
+    ex:definition "Сотрудник, который проверяет достоверность измерений и съёмку." ;
+    ex:group b:R .
+
+b:Humidity rdfs:label "Относительная влажность"@ru ;
+    b:causes b:Concern ;
+    ex:definition "Отношение текущей концентрации водяного пара к насыщению в процентах при той же температуре." ;
+    ex:group b:G .
+
+b:Log7 rdfs:label "Запись P2-07"@ru ;
+    b:has b:Time ;
+    b:isa b:Log ;
+    ex:definition "Конкретный объект типа «Журнал обхода» в учебном обходе." ;
+    ex:group b:I .
+
+b:Obs7 rdfs:label "Наблюдение P2-07"@ru ;
+    b:about b:P2_07 ;
+    b:has b:Mask7,
+        b:Pic7,
+        b:Window7 ;
+    b:isa b:Observation ;
+    ex:definition "Конкретный объект типа «Наблюдение» в учебном обходе." ;
+    ex:group b:I .
+
+b:Op1 rdfs:label "Оператор смены А"@ru ;
+    b:does b:Visit ;
+    b:isa b:Operator ;
+    ex:definition "Конкретный объект типа «Оператор» в учебном обходе." ;
+    ex:group b:R .
+
+b:Operator rdfs:label "Оператор"@ru ;
+    b:ako b:Person ;
+    b:does b:Inspect,
+        b:Monitor,
+        b:Record,
+        b:Visit ;
+    b:goal b:Timely ;
+    b:uses b:Decision,
+        b:System ;
+    ex:definition "Сотрудник, который осматривает лоток и фиксирует результат." ;
+    ex:group b:R .
+
+b:P2_08 rdfs:label "Лоток P2-08"@ru ;
+    b:isa b:PeaTray ;
+    b:located b:Shelf2 ;
+    ex:definition "Конкретный объект типа «Лоток гороха» в учебном обходе." ;
+    ex:group b:F .
+
+b:Read rdfs:label "Сбор телеметрии"@ru ;
+    b:before b:Check ;
+    b:makes b:Reading,
+        b:Window ;
+    b:part b:Monitor ;
+    b:uses b:Sensor ;
+    ex:definition "Приём значений от измерительных устройств полки." ;
+    ex:group b:P .
+
+b:Shelf1 rdfs:label "Полка 1"@ru ;
+    b:isa b:Shelf ;
+    b:part b:Rack1 ;
+    ex:definition "Конкретный объект типа «Полка» в учебном обходе." ;
+    ex:group b:F .
+
+b:Unit rdfs:label "Единица измерения"@ru ;
+    ex:definition "Шкала, в которой передаётся числовое значение." ;
+    ex:group b:I .
+
+b:Vision rdfs:label "Анализ изображений"@ru ;
+    b:automates b:Localize,
+        b:Segment ;
+    b:makes b:Mask ;
+    b:part b:System ;
+    b:uses b:Image ;
+    ex:definition "Модуль локализации и сегментации лотков." ;
+    ex:group b:M .
+
+b:Window7 rdfs:label "Окно P2-07"@ru ;
+    b:has b:Time ;
+    b:isa b:Window ;
+    ex:definition "Конкретный объект типа «Окно телеметрии» в учебном обходе." ;
+    ex:group b:I .
+
+b:Alert rdfs:label "Предупреждение"@ru ;
+    b:causes b:Inspect ;
+    ex:definition "Сигнал оператору о необходимости проверки." ;
+    ex:group b:I .
+
+b:Code rdfs:label "Идентификатор"@ru ;
+    ex:definition "Устойчивое имя позиции или устройства." ;
+    ex:group b:I .
+
+b:Day rdfs:label "День цикла"@ru ;
+    ex:definition "Число полных суток с момента посева." ;
+    ex:group b:G .
+
+b:Delta rdfs:label "Прогноз прироста"@ru ;
+    ex:definition "Ожидаемое изменение доли покрытия за следующие 24 часа." ;
+    ex:group b:G .
+
+b:Equipment rdfs:label "Оборудование"@ru ;
+    b:has b:Code ;
+    ex:definition "Физическое средство мониторинга на стеллаже." ;
+    ex:group b:F .
+
+b:Fusion rdfs:label "Прогнозирование"@ru ;
+    b:automates b:Estimate ;
+    b:part b:System ;
+    b:uses b:Mask,
+        b:Window ;
+    ex:definition "Модуль оценки краткосрочной динамики по признакам и истории." ;
+    ex:group b:M .
+
+b:Hygrometer rdfs:label "Датчик влажности"@ru ;
+    b:ako b:AirSensor ;
+    ex:definition "Измеритель относительной влажности воздуха." ;
+    ex:group b:F .
+
+b:Localize rdfs:label "Локализация"@ru ;
+    b:before b:Segment ;
+    b:makes b:Code ;
+    b:part b:Monitor ;
+    b:uses b:Image ;
+    ex:definition "Выделение границ конкретного лотка на снимке." ;
+    ex:group b:P .
+
+b:Mask7 rdfs:label "Маска P2-07"@ru ;
+    b:isa b:Mask ;
+    ex:definition "Конкретный объект типа «Маска» в учебном обходе." ;
+    ex:group b:I .
+
+b:Person rdfs:label "Участник"@ru ;
+    ex:definition "Человек, который принимает решение по наблюдению." ;
+    ex:group b:R .
+
+b:Rack rdfs:label "Стеллаж"@ru ;
+    ex:definition "Несущая конструкция с несколькими уровнями." ;
+    ex:group b:F .
+
+b:Rack1 rdfs:label "Стеллаж 1"@ru ;
+    b:isa b:Rack ;
+    ex:definition "Конкретный объект типа «Стеллаж» в учебном обходе." ;
+    ex:group b:F .
+
+b:Reading rdfs:label "Показание"@ru ;
+    ex:definition "Число, измеренное конкретным датчиком." ;
+    ex:group b:I .
+
+b:Segment rdfs:label "Сегментация"@ru ;
+    b:before b:Check ;
+    b:makes b:Mask ;
+    b:part b:Monitor ;
+    b:uses b:Image ;
+    ex:definition "Разделение пикселей на зелень, субстрат и фон." ;
+    ex:group b:P .
+
+b:Sensor rdfs:label "Датчик"@ru ;
+    b:ako b:Equipment ;
+    b:has b:Unit ;
+    b:located b:Shelf ;
+    b:makes b:Reading ;
+    ex:definition "Устройство, выдающее значение физической величины." ;
+    ex:group b:F .
+
+b:Visit rdfs:label "Событие обхода"@ru ;
+    b:actor b:Op1 ;
+    b:at b:Time ;
+    b:part b:Monitor ;
+    b:result b:Log7 ;
+    b:target b:P2_07 ;
+    ex:definition "Один осмотр с общими участником, объектом, временем и результатом." ;
+    ex:group b:P .
+
+b:Camera rdfs:label "Камера"@ru ;
+    b:ako b:Equipment ;
+    b:located b:Shelf ;
+    b:makes b:Image ;
+    ex:definition "Устройство для получения RGB-снимков." ;
+    ex:group b:F .
+
+b:Coverage rdfs:label "Зелёное покрытие"@ru ;
+    ex:definition "Доля видимой площади лотка, отнесённая к зелени." ;
+    ex:group b:G .
+
+b:P2_07 rdfs:label "Лоток P2-07"@ru ;
+    b:isa b:PeaTray ;
+    b:located b:Shelf2 ;
+    ex:definition "Конкретный объект типа «Лоток гороха» в учебном обходе." ;
+    ex:group b:F .
+
+b:Pic7 rdfs:label "Снимок P2-07"@ru ;
+    b:isa b:Image ;
+    ex:definition "Конкретный объект типа «Снимок» в учебном обходе." ;
+    ex:group b:I .
+
+b:Repeat rdfs:label "Повторная съёмка"@ru ;
+    b:before b:Record ;
+    b:makes b:Image ;
+    b:part b:Monitor ;
+    b:uses b:Camera ;
+    ex:definition "Получение нового кадра при браке исходного." ;
+    ex:group b:P .
+
+b:Timely rdfs:label "Своевременный осмотр"@ru ;
+    ex:definition "Цель передать проблемный лоток оператору в текущем обходе." ;
+    ex:group b:G .
+
+b:Tray rdfs:label "Лоток"@ru ;
+    b:has b:Coverage,
+        b:Day ;
+    b:located b:Shelf ;
+    ex:definition "Ёмкость с растениями, по которой принимается решение." ;
+    ex:group b:F .
+
+b:Decision rdfs:label "Рекомендация"@ru ;
+    ex:definition "Действие, адресованное участнику с указанием основания." ;
+    ex:group b:I .
+
+b:Log rdfs:label "Журнал обхода"@ru ;
+    ex:definition "Упорядоченная история пройденных сцен и полученных результатов." ;
+    ex:group b:I .
+
+b:Mask rdfs:label "Маска"@ru ;
+    ex:definition "Разметка кадра по классам пикселей." ;
+    ex:group b:I .
+
+b:N rdfs:label "Регламенты"@ru .
+
+b:Observation rdfs:label "Наблюдение"@ru ;
+    b:has b:Coverage,
+        b:Delta,
+        b:Time ;
+    ex:definition "Сведения об одном лотке за один сеанс." ;
+    ex:group b:I .
+
+b:PeaTray rdfs:label "Лоток гороха"@ru ;
+    b:ako b:Tray ;
+    ex:definition "Лоток с посевом гороха и параметрами его наблюдения." ;
+    ex:group b:F .
+
+b:Quality rdfs:label "Качество данных"@ru ;
+    ex:definition "Цель контроля полноты и пригодности входных наблюдений." ;
+    ex:group b:G .
+
+b:Shelf2 rdfs:label "Полка 2"@ru ;
+    b:isa b:Shelf ;
+    b:part b:Rack1 ;
+    ex:definition "Конкретный объект типа «Полка» в учебном обходе." ;
+    ex:group b:F .
+
+b:Time rdfs:label "Момент осмотра"@ru ;
+    ex:definition "Метка времени, общая для записей события." ;
+    ex:group b:I .
+
+b:Estimate rdfs:label "Оценка состояния"@ru ;
+    b:before b:Inspect ;
+    b:makes b:Alert,
+        b:Decision ;
+    b:part b:Monitor ;
+    b:uses b:Coverage,
+        b:Day,
+        b:Delta,
+        b:Observation ;
+    ex:definition "Сопоставление признаков лотка с условиями продукций." ;
+    ex:group b:P .
+
+b:Inspect rdfs:label "Осмотр"@ru ;
+    b:before b:Record ;
+    b:makes b:Log ;
+    b:part b:Monitor ;
+    b:uses b:Decision,
+        b:Tray ;
+    ex:definition "Ручная проверка лотка при обнаружении риска." ;
+    ex:group b:P .
+
+b:R rdfs:label "Участники"@ru .
+
+b:Record rdfs:label "Регистрация решения"@ru ;
+    b:makes b:Log ;
+    b:part b:Monitor ;
+    b:uses b:Decision ;
+    ex:definition "Фиксация действия и его основания в журнале." ;
+    ex:group b:P .
+
+b:Shelf rdfs:label "Полка"@ru ;
+    b:part b:Rack ;
+    ex:definition "Уровень стеллажа с позициями выращивания." ;
+    ex:group b:F .
+
+b:System rdfs:label "SproutLens"@ru ;
+    b:automates b:Monitor ;
+    b:goal b:Quality,
+        b:Timely ;
+    ex:definition "Система наблюдения за микрозеленью по лоткам." ;
+    ex:group b:M .
+
+b:Check rdfs:label "Проверка данных"@ru ;
+    b:before b:Estimate ;
+    b:goal b:Quality ;
+    b:makes b:Observation ;
+    b:part b:Monitor ;
+    b:uses b:Image,
+        b:Window ;
+    ex:definition "Проверка пригодности снимка и наличия измерений." ;
+    ex:group b:P .
+
+b:G rdfs:label "Цели и показатели"@ru .
+
+b:Window rdfs:label "Окно телеметрии"@ru ;
+    ex:definition "Сводка показаний за заданный интервал времени." ;
+    ex:group b:I .
+
+b:M rdfs:label "Система и модули"@ru .
+
+b:Image rdfs:label "Снимок"@ru ;
+    ex:definition "Кадр с видимыми границами лотка." ;
+    ex:group b:I .
+
+b:P rdfs:label "Процессы"@ru .
+
+b:Monitor rdfs:label "Контроль лотка"@ru ;
+    b:goal b:Quality,
+        b:Timely ;
+    ex:definition "Процедура от регистрации наблюдения до записи решения." ;
+    ex:group b:P .
+
+b:F rdfs:label "Физические объекты"@ru .
+
+b:I rdfs:label "Информация"@ru .
+
