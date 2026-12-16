@@ -1,0 +1,81 @@
+{
+  "op": "delete",
+  "id": "RH3",
+  "author": "Оператор",
+  "time": "2026-12-16T17:18:50+00:00",
+  "shacl": true,
+  "changes": {
+    "semantic": {
+      "added": [],
+      "removed": [
+        "RH3 · label · Канал RH-3",
+        "RH3 · isa · Probe",
+        "RH3 · targetOf · P2_07",
+        "RH3 · definition · Экземпляр «Выносной гигрометр».",
+        "RH3 · group · F"
+      ]
+    },
+    "frames": {
+      "added": [],
+      "removed": [
+        "RH3 · type · Probe",
+        "RH3 · label · Канал RH-3",
+        "RH3 · author · Оператор",
+        "RH3 · concept · RH3",
+        "RH3 · created · 2026-12-16",
+        "RH3 · kind · instance",
+        "RH3 · modified · 2026-12-16T17:18:44+00:00",
+        "RH3 · mounted · P2_07",
+        "RH3 · reading · 77"
+      ]
+    },
+    "rules": {
+      "added": [],
+      "removed": []
+    },
+    "runs": {
+      "added": [],
+      "removed": []
+    },
+    "materialized": {
+      "added": [
+        "P2_07 · rhFrom · RH1",
+        "P2_07 · rhMax · 65.0"
+      ],
+      "removed": [
+        "P2_07 · rhFrom · RH3",
+        "P2_07 · rhMax · 77",
+        "RH3 · type · AirSensor",
+        "RH3 · type · Equipment",
+        "RH3 · type · Hygrometer",
+        "RH3 · type · Probe",
+        "RH3 · type · Sensor",
+        "RH3 · period · 2",
+        "RH3 · rel_targetOf · P2_07",
+        "RH3 · unit · %"
+      ]
+    }
+  },
+  "events": [
+    "IF-REMOVED → RH3 • зависимостей 2"
+  ],
+  "added": [
+    "P2_07 · action · review ← R17"
+  ],
+  "removed": [
+    "P2_07 · action · inspect ← R10",
+    "P2_07 · issue · humidity ← R23"
+  ],
+  "route0": [
+    "",
+    "",
+    ""
+  ],
+  "route1": [
+    "",
+    "",
+    ""
+  ],
+  "conflicts": [],
+  "cycles": 20
+}

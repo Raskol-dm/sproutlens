@@ -1,0 +1,6 @@
+digraph G { graph [rankdir=TB,margin=0,pad=0.12,nodesep=0.23,ranksep=0.4,bgcolor="white",fontname="DejaVu Sans"]; node [shape=box,style="filled,rounded",fontname="DejaVu Sans",fontsize=13,color="#597d72",fillcolor="#e6f4eb",margin="0.13,0.09"];edge [fontname="DejaVu Sans",fontsize=11,color="#648479",fontcolor="#345b50",arrowsize=.66];
+RH1 [fillcolor="#cfe5fb"]; P2_07 [fillcolor="#cfe5fb"]; Shelf2 [fillcolor="#cfe5fb"]; Obs7 [fillcolor="#cfe5fb"];
+RH1 -> Hygrometer [label="тип"]; Hygrometer -> AirSensor [label="AKO"]; AirSensor -> Sensor [label="AKO"]; Sensor -> Equipment [label="AKO"];
+RH1 -> P2_07 [label="mounted"]; Obs7 -> P2_07 [label="observed"];
+P2_07 -> PeaTray [label="тип"]; PeaTray -> Tray [label="AKO"]; P2_07 -> Shelf2 [label="shelf"]; Shelf2 -> Shelf [label="тип"]; Cam1 -> Shelf2 [label="station"]; Cam1 -> Camera [label="тип"]; Camera -> Equipment [label="AKO"];
+}

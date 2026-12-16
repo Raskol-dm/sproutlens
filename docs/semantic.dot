@@ -1,0 +1,37 @@
+digraph G { graph [rankdir=TB,margin=0,pad=0.12,nodesep=0.23,ranksep=0.4,bgcolor="white",fontname="DejaVu Sans"]; node [shape=box,style="filled,rounded",fontname="DejaVu Sans",fontsize=13,color="#597d72",fillcolor="#e6f4eb",margin="0.13,0.09"];edge [fontname="DejaVu Sans",fontsize=11,color="#648479",fontcolor="#345b50",arrowsize=.66];
+Operator [label="Оператор",fillcolor="#fbdfae"];
+Visit [label="Событие обхода",fillcolor="#dcd3fa"];
+Time [label="Момент осмотра",fillcolor="#cfe5fb"];
+P2_07 [label="Лоток P2-07",fillcolor="#c7e9d7"];
+Log7 [label="Запись P2-07",fillcolor="#cfe5fb"];
+Monitor [label="Контроль лотка",fillcolor="#dcd3fa"];
+Timely [label="Своевременный осмотр",fillcolor="#e4e9a7"];
+Inspect [label="Осмотр",fillcolor="#dcd3fa"];
+Decision [label="Рекомендация",fillcolor="#cfe5fb"];
+Alert [label="Предупреждение",fillcolor="#cfe5fb"];
+RiskPolicy [label="Приоритет риска",fillcolor="#ffcbc2"];
+Engine [label="Механизм вывода",fillcolor="#b8e3e3"];
+Estimate [label="Оценка состояния",fillcolor="#dcd3fa"];
+Alert -> Inspect [label="вызывает"];
+Engine -> Estimate [label="автоматизирует"];
+Estimate -> Inspect [label="предшествует"];
+Estimate -> Alert [label="создаёт"];
+Estimate -> Decision [label="создаёт"];
+Estimate -> Monitor [label="входит в"];
+Inspect -> Monitor [label="входит в"];
+Inspect -> Decision [label="использует"];
+Log7 -> Time [label="имеет свойство"];
+Monitor -> Timely [label="направлен на"];
+Operator -> Inspect [label="выполняет"];
+Operator -> Monitor [label="выполняет"];
+Operator -> Visit [label="выполняет"];
+Operator -> Timely [label="направлен на"];
+Operator -> Decision [label="использует"];
+RiskPolicy -> Engine [label="регламентирует"];
+RiskPolicy -> Inspect [label="регламентирует"];
+Visit -> Time [label="время события"];
+Visit -> Monitor [label="входит в"];
+Visit -> Log7 [label="итог события"];
+Visit -> P2_07 [label="объект события"];
+
+}

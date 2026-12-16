@@ -1,0 +1,61 @@
+{
+  "op": "node",
+  "id": "Probe",
+  "author": "Оператор",
+  "time": "2026-12-16T17:18:43+00:00",
+  "shacl": true,
+  "changes": {
+    "semantic": {
+      "added": [
+        "Probe · label · Выносной гигрометр",
+        "Probe · ako · Hygrometer",
+        "Probe · definition · Измеритель относительной влажности у выбранного лотка.",
+        "Probe · group · F"
+      ],
+      "removed": []
+    },
+    "frames": {
+      "added": [
+        "Probe · type · Class",
+        "Probe · label · Выносной гигрометр",
+        "Probe · subClassOf · Hygrometer",
+        "Probe · author · Оператор",
+        "Probe · concept · Probe",
+        "Probe · created · 2026-12-16",
+        "Probe · kind · class",
+        "Probe · modified · 2026-12-16T17:18:43+00:00"
+      ],
+      "removed": []
+    },
+    "rules": {
+      "added": [],
+      "removed": []
+    },
+    "runs": {
+      "added": [],
+      "removed": []
+    },
+    "materialized": {
+      "added": [
+        "Probe · period · 2",
+        "Probe · unit · %"
+      ],
+      "removed": []
+    }
+  },
+  "events": [],
+  "added": [],
+  "removed": [],
+  "route0": [
+    "S3",
+    "S4",
+    "R17"
+  ],
+  "route1": [
+    "S3",
+    "S4",
+    "R17"
+  ],
+  "conflicts": [],
+  "cycles": 20
+}

@@ -1,0 +1,105 @@
+{
+  "id": "run_4cb4886917",
+  "tray": "P2_07",
+  "current": "",
+  "next": "",
+  "rule": "",
+  "log": [
+    {
+      "step": 1,
+      "scene": "S1",
+      "title": "Регистрация",
+      "slot": "day",
+      "value": "9",
+      "rule": "по умолчанию",
+      "next": "S2",
+      "demons": [],
+      "basis": "R17",
+      "time": "2026-12-16T17:18:42+00:00"
+    },
+    {
+      "step": 2,
+      "scene": "S2",
+      "title": "Контроль кадра",
+      "slot": "imageOK",
+      "value": "true",
+      "rule": "по умолчанию",
+      "next": "S3",
+      "demons": [
+        "IF-ADDED → вывод"
+      ],
+      "basis": "R17",
+      "time": "2026-12-16T17:18:42+00:00"
+    },
+    {
+      "step": 3,
+      "scene": "S3",
+      "title": "Выбор действия",
+      "slot": "action",
+      "value": "inspect",
+      "rule": "R10",
+      "next": "Manual",
+      "demons": [
+        "IF-ADDED → вывод"
+      ],
+      "basis": "R10",
+      "time": "2026-12-16T17:18:48+00:00"
+    },
+    {
+      "step": 4,
+      "scene": "Manual",
+      "title": "Внеплановый осмотр",
+      "slot": "issue",
+      "value": "humidity",
+      "rule": "по умолчанию",
+      "next": "S5",
+      "demons": [],
+      "basis": "R10",
+      "time": "2026-12-16T17:18:48+00:00"
+    },
+    {
+      "step": 5,
+      "scene": "S5",
+      "title": "Ответ оператора",
+      "slot": "answer",
+      "value": "Осмотр назначен. Сверить RH-3 с RH-1.",
+      "rule": "по умолчанию",
+      "next": "S6",
+      "demons": [],
+      "basis": "R10",
+      "time": "2026-12-16T17:18:48+00:00"
+    },
+    {
+      "step": 6,
+      "scene": "S6",
+      "title": "Запись в журнал",
+      "slot": "action",
+      "value": "inspect",
+      "rule": "завершение",
+      "next": "",
+      "demons": [
+        "IF-ADDED → вывод"
+      ],
+      "basis": "R10",
+      "time": "2026-12-16T17:18:48+00:00"
+    }
+  ],
+  "slots": {
+    "type": "Run",
+    "label": "Обход P2_07",
+    "kind": "run",
+    "concept": "Monitor",
+    "scenario": "Round",
+    "focus": "P2_07",
+    "position": "6",
+    "created": "2026-12-16",
+    "author": "Оператор",
+    "modified": "2026-12-16T17:18:48+00:00",
+    "day": "9",
+    "imageOK": "true",
+    "action": "inspect",
+    "issue": "humidity",
+    "answer": "Осмотр назначен. Сверить RH-3 с RH-1.",
+    "finished": "2026-12-16T17:18:48+00:00"
+  }
+}
