@@ -6,12 +6,12 @@
 
 ## Установка
 
-Проверено на Python 3.12. Используйте отдельную среду. Интернет нужен для установки пакетов. Для запуска приложения внешние сервисы и Graphviz не требуются.
+Проверено на Python 3.10. Используйте отдельную среду. Интернет нужен для установки пакетов. Для запуска приложения внешние сервисы не требуются.
 
 Windows 10/11, PowerShell из папки с app.py
 
 ```powershell
-py -3.12 -m venv .venv
+py -3.10 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
@@ -24,7 +24,7 @@ py -3.12 -m venv .venv
 Linux / macOS
 
 ```bash
-python3.12 -m venv .venv
+python3.10 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python app.py
 ```
