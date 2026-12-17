@@ -157,7 +157,7 @@ ex:RH2 a ex:Hygrometer ;
     ex:created "2026-12-16"^^xsd:date ;
     ex:kind "instance" ;
     ex:mounted ex:P2_08 ;
-    ex:reading 86.0 .
+    ex:reading 65.0 .
 
 ex:Rack1 a ex:Rack ;
     rdfs:label "Стеллаж 1"@ru ;
@@ -375,12 +375,12 @@ ex:P2_08 a ex:PeaTray ;
     ex:author "SproutLens" ;
     ex:concept b:P2_08 ;
     ex:created "2026-12-16"^^xsd:date ;
-    ex:day 6 ;
-    ex:delta 0.01 ;
-    ex:green 0.42 ;
+    ex:day 9 ;
+    ex:delta 0.03 ;
+    ex:green 0.76 ;
     ex:imageOK true ;
     ex:kind "instance" ;
-    ex:risk true ;
+    ex:risk false ;
     ex:shelf ex:Shelf2 .
 
 ex:Rack a owl:Class ;
@@ -647,3 +647,54 @@ ex:Shelf2 a ex:Shelf ;
 
 ex:rhMax a owl:DatatypeProperty ; rdfs:range xsd:decimal ; rdfs:label "Максимум RH"@ru .
 ex:rhFrom a owl:ObjectProperty ; rdfs:range ex:Hygrometer ; rdfs:label "Источник максимума"@ru .
+
+ex:CoverageGrid a owl:Class ;
+    rdfs:subClassOf ex:Observation ;
+    rdfs:label "Карта покрытия"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:CoverageGrid ;
+    ex:created "2026-12-17"^^xsd:date ;
+    ex:kind "class" ;
+    ex:slot ex:q1, ex:q2, ex:q3, ex:q4 .
+
+ex:Grid7 a ex:CoverageGrid ;
+    rdfs:label "Карта P2-07"@ru ;
+    ex:author "SproutLens" ;
+    ex:concept b:Grid7 ;
+    ex:created "2026-12-17"^^xsd:date ;
+    ex:kind "instance" ;
+    ex:observed ex:P2_07 ;
+    ex:q1 0.74 ; ex:q2 0.76 ; ex:q3 0.76 ; ex:q4 0.78 .
+
+ex:uniformity a owl:DatatypeProperty ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "Равномерность покрытия"@ru ;
+    ex:concept b:Uniformity .
+
+ex:gridFrom a owl:ObjectProperty ;
+    rdfs:range ex:CoverageGrid ;
+    rdfs:label "Карта покрытия"@ru .
+
+ex:q1 a owl:DatatypeProperty ;
+    rdfs:label "1. Зона верхняя левая"@ru ;
+    rdfs:range xsd:decimal ;
+    ex:inheritance "U" ;
+    ex:onAdded "infer" ; ex:onRemoved "references" .
+
+ex:q2 a owl:DatatypeProperty ;
+    rdfs:label "2. Зона верхняя правая"@ru ;
+    rdfs:range xsd:decimal ;
+    ex:inheritance "U" ;
+    ex:onAdded "infer" ; ex:onRemoved "references" .
+
+ex:q3 a owl:DatatypeProperty ;
+    rdfs:label "3. Зона нижняя левая"@ru ;
+    rdfs:range xsd:decimal ;
+    ex:inheritance "U" ;
+    ex:onAdded "infer" ; ex:onRemoved "references" .
+
+ex:q4 a owl:DatatypeProperty ;
+    rdfs:label "4. Зона нижняя правая"@ru ;
+    rdfs:range xsd:decimal ;
+    ex:inheritance "U" ;
+    ex:onAdded "infer" ; ex:onRemoved "references" .

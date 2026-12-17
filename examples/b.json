@@ -1,31 +1,34 @@
 {
   "op": "instance",
-  "id": "RH3",
+  "id": "Grid8",
   "author": "Оператор",
-  "time": "2026-12-16T17:18:44+00:00",
+  "time": "2026-12-17T01:42:16+00:00",
   "shacl": true,
   "changes": {
     "semantic": {
       "added": [
-        "RH3 · label · Канал RH-3",
-        "RH3 · isa · Probe",
-        "RH3 · targetOf · P2_07",
-        "RH3 · definition · Экземпляр «Выносной гигрометр».",
-        "RH3 · group · F"
+        "Grid8 · label · Карта P2-08",
+        "Grid8 · about · P2_08",
+        "Grid8 · isa · PeaGrid",
+        "Grid8 · definition · Экземпляр «Карта покрытия гороха».",
+        "Grid8 · group · I"
       ],
       "removed": []
     },
     "frames": {
       "added": [
-        "RH3 · type · Probe",
-        "RH3 · label · Канал RH-3",
-        "RH3 · author · Оператор",
-        "RH3 · concept · RH3",
-        "RH3 · created · 2026-12-16",
-        "RH3 · kind · instance",
-        "RH3 · modified · 2026-12-16T17:18:44+00:00",
-        "RH3 · mounted · P2_07",
-        "RH3 · reading · 77"
+        "Grid8 · type · PeaGrid",
+        "Grid8 · label · Карта P2-08",
+        "Grid8 · author · Оператор",
+        "Grid8 · concept · Grid8",
+        "Grid8 · created · 2026-12-17",
+        "Grid8 · kind · instance",
+        "Grid8 · modified · 2026-12-17T01:42:16+00:00",
+        "Grid8 · observed · P2_08",
+        "Grid8 · q1 · 0.95",
+        "Grid8 · q2 · 0.95",
+        "Grid8 · q3 · 0.95",
+        "Grid8 · q4 · 0.19"
       ],
       "removed": []
     },
@@ -39,25 +42,18 @@
     },
     "materialized": {
       "added": [
-        "P2_07 · rhFrom · RH3",
-        "P2_07 · rhMax · 77",
-        "RH3 · type · AirSensor",
-        "RH3 · type · Equipment",
-        "RH3 · type · Hygrometer",
-        "RH3 · type · Probe",
-        "RH3 · type · Sensor",
-        "RH3 · period · 2",
-        "RH3 · rel_targetOf · P2_07",
-        "RH3 · unit · %"
+        "Grid8 · type · CoverageGrid",
+        "Grid8 · type · Observation",
+        "Grid8 · type · PeaGrid",
+        "Grid8 · rel_about · P2_08",
+        "P2_08 · gridFrom · Grid8",
+        "P2_08 · uniformity · 0.5669878678605861232153447102"
       ],
-      "removed": [
-        "P2_07 · rhFrom · RH1",
-        "P2_07 · rhMax · 65.0"
-      ]
+      "removed": []
     }
   },
   "events": [
-    "IF-ADDED → mounted, reading → вывод, 20 циклов"
+    "IF-ADDED → observed, q1, q2, q3, q4 → вывод, 19 циклов"
   ],
   "added": [],
   "removed": [],
@@ -72,5 +68,5 @@
     "R17"
   ],
   "conflicts": [],
-  "cycles": 20
+  "cycles": 19
 }

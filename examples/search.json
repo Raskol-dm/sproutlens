@@ -38,14 +38,9 @@
         "Hygrometer",
         "RH1",
         "P2_07",
-        "Obs7",
-        "Mask7",
-        "Mask",
-        "Fusion",
-        "ForecastPolicy",
-        "Model1",
-        "System",
-        "Engine",
+        "Grid7",
+        "CoverageGrid",
+        "Observation",
         "Check",
         "DataPolicy",
         "Repeat",
@@ -78,12 +73,9 @@
         "Hygrometer",
         "RH1",
         "P2_07",
-        "Obs7",
-        "Mask7",
-        "Mask",
-        "Fusion",
-        "System",
-        "Engine",
+        "Grid7",
+        "CoverageGrid",
+        "Observation",
         "Check",
         "DataPolicy",
         "Repeat",
@@ -103,7 +95,7 @@
         "Inspect",
         "Log"
       ],
-      "count": 38
+      "count": 33
     }
   },
   {

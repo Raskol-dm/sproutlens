@@ -463,3 +463,33 @@ a {
 .scroll {
   position: relative;
 }
+.maps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(345px, 100%), 1fr));
+  margin: 12px 0;
+  gap: 12px;
+}
+.map {
+  padding: 12px;
+  border: 1px solid var(--stroke);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.mini {
+  flex: 0 0 116px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.mini span {
+  text-align: center;
+  border-radius: 4px;
+  font-weight: 600;
+  padding: 7px 2px;
+}
+.inspect {
+  color: #844608;
+}

@@ -7,7 +7,8 @@ from rdflib import RDF, Literal
 from app import create_app
 from frames import by, schema
 from network import X, audit, card, edges, relations, search
-from store import Knowledge
+from store import Knowledge, rule_template
+from experiment import compare, inputs
 
 
 class Stand(TestCase):
@@ -28,19 +29,19 @@ class Stand(TestCase):
 
     def test_size_integrity(self):
         v = self.k.view()
-        self.assertEqual(len(v["nodes"]), 71)
-        self.assertEqual(len(edges(self.k.s)), 158)
+        self.assertEqual(len(v["nodes"]), 74)
+        self.assertEqual(len(edges(self.k.s)), 162)
         self.assertEqual(len(relations(self.k.s)), 19)
         self.assertEqual(v["problems"], [])
         self.assertGreaterEqual(len(by(self.k.f, "class")), 10)
-        self.assertEqual(len(by(self.k.f, "instance")), 19)
+        self.assertEqual(len(by(self.k.f, "instance")), 20)
         self.assertEqual(len(by(self.k.f, "situation")), 3)
         self.assertGreaterEqual(len(by(self.k.f, "role")), 2)
         self.assertEqual(len(self.k.rules), 22)
 
     def test_search(self):
         for i, j, n, m in [
-            ("Operator", "Log", 14, 38),
+            ("Operator", "Log", 14, 33),
             ("Sensor", "Decision", 58, 20),
             ("Tray", "Decision", 16, 14),
         ]:
@@ -122,17 +123,17 @@ class Stand(TestCase):
             self.edit("AirProbe", deviceCode="test")
 
     def test_lazy(self):
-        d = self.change("need", slot="percent")
+        d = self.change("need", "P2_08", slot="percent")
         self.assertIn("IF-NEEDED", str(d["events"]))
-        self.assertEqual(float(self.k.f.value(X.P2_07, X.percent)), 76)
-        self.assertFalse(self.change("need", slot="percent")["events"])
-        self.edit(green="0.6")
-        self.assertIsNone(self.k.f.value(X.P2_07, X.percent))
+        self.assertEqual(float(self.k.f.value(X.P2_08, X.percent)), 76)
+        self.assertFalse(self.change("need", "P2_08", slot="percent")["events"])
+        self.edit("P2_08", green="0.6")
+        self.assertIsNone(self.k.f.value(X.P2_08, X.percent))
 
     def test_decisions(self):
         self.assertEqual(
             [self.action(i) for i in ["P2_07", "P2_08", "P2_09", "P1_01"]],
-            ["review", "inspect", "repeat", "watch"],
+            ["review", "review", "repeat", "watch"],
         )
         self.assertIn("R16", self.k.why[(X.P2_07, X.action)]["rejected"])
         self.assertEqual(
@@ -169,52 +170,106 @@ class Stand(TestCase):
             self.assertIn(dest, [a["scene"] for a in self.k.view()["run"]["log"]])
             self.change("reset")
 
+    def add_grids(self):
+        for operation in inputs():
+            self.k.write(operation)
+
     def test_new_entities(self):
-        self.change(
-            "node",
-            "Probe",
-            label="Зонд",
-            group="F",
-            definition="Новый датчик",
-            rel="ako",
-            target="Hygrometer",
-            create=True,
-        )
-        d = self.change(
-            "instance",
-            "RH3",
-            parent="Probe",
-            label="Третий датчик",
-            fields={"mounted": "P2_07", "reading": "77"},
-        )
-        self.assertEqual(self.action(), "review")
-        self.assertIn("IF-ADDED", str(d["events"]))
-        rule = dict(
-            label="Проверка",
-            scope="Tray",
-            precondition="imageOK = true",
-            postAction="log_event",
-            source="RiskPolicy",
-            priority="85",
-            core='INSERT { ?x ex:issue "humidity" } WHERE { ?x a ex:Tray . ?x ex:imageOK true . ?x ex:rhMax ?rhMax . FILTER (?rhMax >= 75) }',
-        )
-        d = self.change("rule", "R23", **rule)
+        self.change("start", "P2_08")
+        self.change("step")
+        self.change("step")
+        self.add_grids()
+        self.assertIn("IF-ADDED", str(self.k.last["events"]))
+        self.assertEqual(self.action("P2_08"), "review")
+        self.assertIn((X.Grid8, RDF.type, X.Observation), self.k.mat)
+        rule = rule_template()
+        d = self.k.write(dict(op="rule", **rule))
         self.assertIn("R08", d["conflicts"])
-        self.assertEqual(self.action(), "inspect")
+        self.assertEqual(d["route0"], ("S3", "S4", "R17"))
+        self.assertEqual(d["route1"], ("S3", "Manual", "R10"))
+        self.assertEqual(self.action("P2_08"), "inspect")
+        evidence = self.k.why[X.P2_08, X.issue]["facts"]
+        self.assertEqual((evidence["gridFrom"], evidence["q4"]), ("Grid8", "0.19"))
+        self.assertEqual(self.k.why[X.P2_08, X.action]["rejected"], ["R17", "R16"])
         for bad in [
             "bad",
-            rule["core"].replace("ex:rhMax", "ex:unknown"),
-            rule["core"].replace("ex:rhMax", "ex:issue"),
+            rule["core"].replace("ex:uniformity", "ex:unknown"),
+            rule["core"].replace("ex:uniformity", "ex:issue"),
         ]:
             with self.assertRaises(ValueError):
-                self.change("rule", "R23", **{**rule, "core": bad})
-        self.assertEqual(self.action(), "inspect")
+                self.k.write(dict(op="rule", **{**rule, "core": bad}))
+        self.assertEqual(self.action("P2_08"), "inspect")
+        self.change("finish", answer="Осмотреть нижнюю правую зону P2-08.")
         with self.assertRaises(ValueError):
-            self.change("delete", "RH3")
-        d = self.change("delete", "RH3", cascade=True)
+            self.change("delete", "Grid8")
+        d = self.change("delete", "Grid8", cascade=True)
         self.assertIn("IF-REMOVED", str(d["events"]))
-        self.assertEqual(self.action(), "review")
-        self.assertEqual(len(Knowledge(self.path).rules), 23)
+        self.assertEqual(self.action("P2_08"), "review")
+        self.assertIsNone(self.k.mat.value(X.P2_08, X.uniformity))
+        after = Knowledge(self.path)
+        self.assertEqual(len(after.rules), 23)
+        self.assertEqual(after.view()["run"]["slots"]["issue"], "uneven")
+        self.assertFalse(after.view()["problems"])
+
+    def test_counterfactual(self):
+        data = compare(self.k)
+        self.assertTrue(data["fixed_equal"])
+        self.assertTrue(data["passed"])
+        self.assertEqual(data["backward"]["actual"], "inspect")
+        for t, score in (("P2_07", .981392), ("P2_08", .566988)):
+            row = data["stages"]["trial"][t]
+            self.assertAlmostEqual(float(row["uniformity"]), score, places=6)
+        self.assertEqual(data["stages"]["swap"]["P2_07"]["issue"], "uneven")
+        self.assertEqual(data["stages"]["swap"]["P2_08"]["issue"], "")
+
+    def test_grid_consistency(self):
+        self.add_grids()
+        before = self.path.read_bytes()
+        for value in ["1.01", "-0.1", ""]:
+            with self.assertRaisesRegex(ValueError, "SHACL"):
+                self.edit("Grid8", q1=value)
+        with self.assertRaisesRegex(ValueError, "среднее"):
+            self.edit("Grid8", q4="0.20")
+        with self.assertRaisesRegex(ValueError, "уже есть"):
+            self.edit("Grid8", observed="P2_07")
+        self.assertEqual(before, self.path.read_bytes())
+
+    def test_exact_threshold(self):
+        self.add_grids()
+        self.k.write(dict(op="rule", **rule_template()))
+        # μ = 0.76, σ = 0.1520002, поэтому U ровно 0.8 с учётом ε.
+        for lo, hi, result in [
+            ("0.6079998", "0.9120002", "review"),
+            ("0.6079997", "0.9120003", "inspect"),
+            ("0.6079999", "0.9120001", "review"),
+        ]:
+            self.edit("Grid8", q1=lo, q2=lo, q3=hi, q4=hi)
+            self.assertEqual(self.action("P2_08"), result)
+
+    def test_invalid_image_and_early_day(self):
+        self.add_grids()
+        self.k.write(dict(op="rule", **rule_template()))
+        self.edit("P2_08", day=6)
+        self.assertEqual(self.action("P2_08"), "watch")
+        self.edit("P2_08", imageOK="false", day=9)
+        self.assertEqual(self.action("P2_08"), "repeat")
+        self.assertIsNone(self.k.out.value(X.P2_08, X.issue))
+
+    def test_local_permutation(self):
+        self.add_grids()
+        self.k.write(dict(op="rule", **rule_template()))
+        score = self.k.mat.value(X.P2_08, X.uniformity)
+        self.edit("Grid8", q1="0.19", q4="0.95")
+        self.assertEqual(score, self.k.mat.value(X.P2_08, X.uniformity))
+        self.assertEqual(self.action("P2_08"), "inspect")
+        self.assertEqual(self.k.why[X.P2_08, X.issue]["facts"]["q1"], "0.19")
+
+    def test_original_risk_example(self):
+        self.edit("P2_08", risk="true", day=6, green="0.42", delta="0.01")
+        self.edit("RH2", reading=86)
+        self.assertEqual(self.action("P2_08"), "inspect")
+        self.assertEqual(self.k.why[X.P2_08, X.issue]["rule"], "R09")
+        self.assertEqual(self.action("P2_07"), "review")
 
     def test_web(self):
         c = create_app(self.path).test_client()

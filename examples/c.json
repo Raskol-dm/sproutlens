@@ -2,7 +2,7 @@
   "op": "rule",
   "id": "R23",
   "author": "Оператор",
-  "time": "2026-12-16T17:18:46+00:00",
+  "time": "2026-12-17T01:42:19+00:00",
   "shacl": true,
   "changes": {
     "semantic": {
@@ -16,8 +16,8 @@
     "rules": {
       "added": [
         "R23 · type · Rule",
-        "R23 · label · Контроль влажности от 75 %",
-        "R23 · core · INSERT { ?x ex:issue \"humidity\" } WHERE {\n  ?x a ex:Tray . ?x ex:imageOK true .\n  ?x ex:rhMax ?rhMax . FILTER (?rhMax >= 75)\n}",
+        "R23 · label · Осмотреть неоднородный лоток",
+        "R23 · core · INSERT { ?x ex:issue \"uneven\" } WHERE {\n  ?x a ex:Tray . ?x ex:imageOK true .\n  ?x ex:candidate \"yes\" . ?x ex:uniformity ?u .\n  FILTER (?u < 0.80)\n}",
         "R23 · postAction · log_event",
         "R23 · precondition · imageOK = true",
         "R23 · priority · 85",
@@ -36,14 +36,14 @@
     }
   },
   "events": [
-    "IF-ADDED → rule → вывод, 21 циклов"
+    "IF-ADDED → rule → вывод, 20 циклов"
   ],
   "added": [
-    "P2_07 · action · inspect ← R10",
-    "P2_07 · issue · humidity ← R23"
+    "P2_08 · action · inspect ← R10",
+    "P2_08 · issue · uneven ← R23"
   ],
   "removed": [
-    "P2_07 · action · review ← R17"
+    "P2_08 · action · review ← R17"
   ],
   "route0": [
     "S3",
@@ -62,5 +62,5 @@
     "R20",
     "R21"
   ],
-  "cycles": 21
+  "cycles": 20
 }

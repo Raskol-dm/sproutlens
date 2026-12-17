@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from uuid import uuid4
 
-from rdflib import OWL, RDF, RDFS, Dataset, URIRef
+from rdflib import OWL, RDF, RDFS, Dataset, Graph, URIRef
 from rdflib import Literal as L
 from rdflib.plugins.sparql import prepareQuery
 from rdflib.plugins.sparql.parserutils import CompValue
@@ -67,6 +67,15 @@ def check_query(obj):
     if isinstance(obj, (list, tuple)):
         for v in obj:
             check_query(v)
+
+
+def rule_template():
+    """Шаблон для ручного ввода и воспроизводимого опыта, вне исходных 22 правил."""
+    g = Graph().parse(ROOT / "kb" / "experiment.ttl", format="turtle")
+    rule = g.value(predicate=RDF.type, object=X.Rule)
+    return dict(id=key(rule), **{
+        key(k): key(v) for k, v in g.predicate_objects(rule) if k != RDF.type
+    })
 
 
 class Knowledge:
@@ -169,7 +178,7 @@ class Knowledge:
             refs.extend(fr.references(g, u))
         refs.extend(fr.references(self.mat, X[i]))
         for a in self.trace:
-            if a["subject"] == i or a["facts"].get("rhFrom") == i:
+            if a["subject"] == i or i in (a["facts"].get("rhFrom"), a["facts"].get("gridFrom")):
                 refs.append((a["subject"], a["rule"], a["slot"]))
         return [" · ".join(t) for t in sorted(set(refs))]
 
@@ -473,6 +482,15 @@ class Knowledge:
             frames=frames,
             links=sorted(links),
             rules=self.rules,
+            template=rule_template(),
+            grids={
+                key(tray): dict(
+                    id=key(grid),
+                    values=[key(f.value(grid, X[q])) for q in fr.QUADRANTS],
+                    score=key(self.mat.value(tray, X.uniformity)),
+                )
+                for tray, grid in sorted(self.mat.subject_objects(X.gridFrom))
+            },
             scenes=scenes,
             run=sc.status(c, self.runs, self.why),
             last=self.last,

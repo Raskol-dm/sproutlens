@@ -573,3 +573,19 @@ b:F rdfs:label "Физические объекты"@ru .
 
 b:I rdfs:label "Информация"@ru .
 
+
+b:Uniformity rdfs:label "Равномерность покрытия"@ru ;
+    ex:definition "Мера сходства долей зелени в четырёх равных зонах лотка." ;
+    ex:group b:G .
+
+b:CoverageGrid rdfs:label "Карта покрытия"@ru ;
+    b:ako b:Observation ;
+    b:has b:Uniformity ;
+    ex:definition "Наблюдение с долями покрытия по зонам сетки 2 × 2." ;
+    ex:group b:I .
+
+b:Grid7 rdfs:label "Карта P2-07"@ru ;
+    b:isa b:CoverageGrid ;
+    b:about b:P2_07 ;
+    ex:definition "Учебная карта лотка P2-07 на девятый день." ;
+    ex:group b:I .

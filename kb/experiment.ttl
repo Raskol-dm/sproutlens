@@ -1,0 +1,17 @@
+@prefix b: <https://sprout.local/biz#> .
+@prefix ex: <https://sprout.local/kb#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Шаблон редактора. Правило включается при сохранении в граф rules.
+ex:R23 a ex:Rule ;
+    rdfs:label "Осмотреть неоднородный лоток"@ru ;
+    ex:scope ex:Tray ;
+    ex:precondition "imageOK = true" ;
+    ex:source b:RiskPolicy ;
+    ex:priority 85 ;
+    ex:core """INSERT { ?x ex:issue "uneven" } WHERE {
+  ?x a ex:Tray . ?x ex:imageOK true .
+  ?x ex:candidate "yes" . ?x ex:uniformity ?u .
+  FILTER (?u < 0.80)
+}""" ;
+    ex:postAction "log_event" .

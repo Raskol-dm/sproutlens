@@ -183,6 +183,37 @@ def membership(taxonomy):
     )
 
 
+QUADRANTS = ("q1", "q2", "q3", "q4")
+EPSILON = Decimal("0.000001")
+
+
+def uniformity(values):
+    """Формула (7) из отчёта по практике. Все четыре равновеликие зоны."""
+    mean = sum(values) / len(values)
+    variance = sum((x - mean) ** 2 for x in values) / len(values)
+    return mean, max(Decimal(0), 1 - variance.sqrt() / (mean + EPSILON))
+
+
+def grids(f, out):
+    """Текущая карта одна на лоток. Не усредняем карты разных наблюдений."""
+    errors = []
+    for grid in sorted(out.subjects(RDF.type, X.CoverageGrid)):
+        tray = f.value(grid, X.observed)
+        cells = [f.value(grid, X[k]) for k in QUADRANTS]
+        if tray is None or any(x is None for x in cells):
+            continue  # Пропуски диагностирует SHACL.
+        if (tray, X.gridFrom, None) in out:
+            errors.append(f"{key(tray)}: уже есть карта покрытия")
+            continue
+        mean, score = uniformity([x.toPython() for x in cells])
+        green = f.value(tray, X.green)
+        if green is not None and green.toPython() != mean:
+            errors.append(f"{key(grid)}: среднее по зонам {mean} расходится с green = {green}")
+        out.add((tray, X.uniformity, L(score)))
+        out.add((tray, X.gridFrom, grid))
+    return errors
+
+
 def materialize(f, h, s):
     out = Graph()
     tax = (
@@ -210,6 +241,7 @@ def materialize(f, h, s):
                 v, src = max(readings)
                 out.add((u, X.rhMax, v))
                 out.add((u, X.rhFrom, src))
+    grid_errors = grids(f, out)
     full = f + out
     # Прототипы хранят значения по умолчанию. Проверяем их диапазоны даже без экземпляров.
     for u in classes(f):
@@ -223,6 +255,8 @@ def materialize(f, h, s):
     ok, _report, msg = validate(full, shacl_graph=h, advanced=False)
     if not ok:
         raise ValueError("SHACL • " + msg.split("Results (")[-1][-1550:])
+    if grid_errors:
+        raise ValueError(" • ".join(grid_errors))
     return out
 
 

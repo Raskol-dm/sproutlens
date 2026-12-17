@@ -457,6 +457,107 @@ function findPath(mode) {
   });
 }
 let cls = () => names(D.frames, (a) => ["class", "role"].includes(a.kind));
+const cellKeys = ["q1", "q2", "q3", "q4"];
+const positions = [
+  "верхний левый",
+  "верхний правый",
+  "нижний левый",
+  "нижний правый",
+];
+const pct = (x) =>
+  (Number(x) * 100).toLocaleString("ru-RU", { maximumFractionDigits: 3 }) +
+  " %";
+function maps(ids) {
+  return (
+    '<div class="maps">' +
+    ids
+      .map((id) => {
+        const f = D.frames[id],
+          g = D.grids[id];
+        const action = D.trace.find(
+          (t) => t.subject === id && t.slot === "action",
+        );
+        const issue = D.trace.find(
+          (t) => t.subject === id && t.slot === "issue",
+        );
+        const header =
+          "<strong>" +
+          esc(f.title) +
+          "</strong> · день " +
+          esc(f.slots.day.value) +
+          " · " +
+          pct(f.slots.green.value);
+        let visual = "",
+          reason = "";
+        if (g) {
+          const score = Number(g.score).toFixed(4).replace(".", ",");
+          visual =
+            '<div class="mini">' +
+            g.values
+              .map(
+                (x) =>
+                  '<span style="background:hsl(146 34% ' +
+                  (97 - Number(x) * 26) +
+                  '%)">' +
+                  pct(x) +
+                  "</span>",
+              )
+              .join("") +
+            "</div>";
+          reason =
+            '<div>U = <b title="' +
+            esc(g.score) +
+            '">' +
+            score +
+            "</b> · " +
+            jump(g.id, true) +
+            "</div>";
+          if (issue?.value === "uneven") {
+            const min = Math.min(...g.values);
+            const weak = positions.filter(
+              (x, i) => Number(g.values[i]) === min,
+            );
+            reason +=
+              '<b class="inspect">Осмотреть участок с минимумом · ' +
+              weak.join(", ") +
+              " (" +
+              pct(min) +
+              ")</b>";
+          }
+        } else {
+          reason = "<small>Карты нет. Равномерность не оценена.</small>";
+        }
+        return (
+          '<div class="map">' +
+          visual +
+          "<div>" +
+          header +
+          reason +
+          "<div>" +
+          esc(action?.value || "—") +
+          " · " +
+          esc(action?.rule || "—") +
+          (issue ? " · " + esc(issue.rule) + " / " + esc(issue.value) : "") +
+          "</div></div></div>"
+        );
+      })
+      .join("") +
+    "</div>"
+  );
+}
+function editGrid(i) {
+  const slots = D.frames[i].slots;
+  modal(
+    "Карта покрытия · " + i,
+    '<div class="two">' +
+      cellKeys.map((k) => inputSlot(k, slots[k], slots[k].value)).join("") +
+      "</div>" +
+      note(
+        "Введите четыре доли от 0 до 1. Их среднее должно совпадать с покрытием лотка.",
+      ),
+    () => call({ op: "edit", id: i, fields: values(false) }),
+  );
+}
 function frames() {
   let a = D.frames[fid],
     par = a.kind === "instance" ? a.parent : fid;
@@ -486,7 +587,9 @@ function frames() {
         ? btn("Вычислить", `call({op:'need',id:fid,slot:'${k}'})`)
         : ""
       : a.kind === "instance" || (b.mode !== "U" && b.mode !== "S")
-        ? btn("Изменить", `editSlot('${k}')`)
+        ? cellKeys.includes(k)
+          ? btn("Изменить", "editGrid(fid)")
+          : btn("Изменить", `editSlot('${k}')`)
         : "",
   ]);
   return (
@@ -506,6 +609,11 @@ function frames() {
       "",
       info +
         (D.actions[fid] ? note(D.actions[fid]) : "") +
+        (D.grids[fid] ? maps([fid]) : "") +
+        (a.kind === "instance" && a.chain.includes("CoverageGrid")
+          ? maps([a.slots.observed.value]) +
+            btn("Изменить карту", "editGrid(fid)")
+          : "") +
         (slots.length
           ? table(
               ["Слот", "Значение", "Тип / насл.", "Откуда", "Демон", ""],
@@ -671,6 +779,11 @@ function rules() {
           btn("+ Правило", "ruleForm()") +
           '<a class="btn" href="/export" download>Выгрузить трассу</a>',
       ) +
+        maps(
+          D.trays.filter(
+            (x) => x === tray || D.grids[x] || ["P2_07", "P2_08"].includes(x),
+          ),
+        ) +
         note(
           (D.actions[tray] || "Вывод отсутствует") +
             (a
@@ -708,7 +821,9 @@ function rules() {
                   ) +
                   (D.frames[tray].slots[q.slot]
                     ? btn("Ответить", `editSlot('${q.slot}',tray,true)`)
-                    : "Проверьте связанный датчик"),
+                    : q.slot === "uniformity"
+                      ? "Добавьте карту покрытия для этого лотка"
+                      : "Проверьте связанный датчик"),
               )
               .join("") +
             det(
@@ -974,14 +1089,8 @@ function removeFrame() {
 }
 function ruleForm(id) {
   let a = D.rules.find((x) => x.id === id) || {
-    id: "R23",
-    label: "Контроль влажности от 75 %",
-    scope: "Tray",
-    source: "RiskPolicy",
-    precondition: "imageOK = true",
-    postAction: "log_event",
-    priority: 85,
-    core: 'INSERT { ?x ex:issue "humidity" } WHERE {\n  ?x a ex:Tray . ?x ex:imageOK true .\n  ?x ex:rhMax ?rhMax . FILTER (?rhMax >= 75)\n}',
+    ...D.template,
+    id: D.rules.some((x) => x.id === D.template.id) ? "" : D.template.id,
   };
   let submit = () => {
     let data = Object.fromEntries(

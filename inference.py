@@ -7,6 +7,7 @@ from rdflib import OWL, RDF, Graph
 from rdflib import Literal as L
 from rdflib.plugins.sparql import prepareQuery, prepareUpdate
 
+from frames import QUADRANTS
 from network import B, X, group, key, label, name, new_id, setv
 
 PREFIX = f"PREFIX ex: <{X}>\n"
@@ -157,6 +158,11 @@ def forward(base, r, rules):
             facts = {k: key(g.value(u, X[k])) for k, _ in d["atoms"]}
             if "rhMax" in facts:
                 facts["rhFrom"] = key(g.value(u, X.rhFrom))
+            if "uniformity" in facts:
+                grid = g.value(u, X.gridFrom)
+                if grid is not None:
+                    facts["gridFrom"] = key(grid)
+                    facts.update({k: key(g.value(grid, X[k])) for k in QUADRANTS})
             rec = dict(
                 cycle=len(trace) + 1,
                 level=depth,

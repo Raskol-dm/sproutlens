@@ -1,0 +1,22 @@
+[
+  {
+    "op": "node",
+    "id": "PeaGrid",
+    "group": "I",
+    "label": "Карта покрытия гороха",
+    "definition": "Карта долей зелени для лотка с горохом.",
+    "rel": "ako",
+    "target": "CoverageGrid",
+    "create": true
+  },
+  {
+    "op": "instance",
+    "id": "Grid8",
+    "label": "Карта P2-08",
+    "parent": "PeaGrid",
+    "fields": {
+      "observed": "P2_08",
+      "q1": "0.95", "q2": "0.95", "q3": "0.95", "q4": "0.19"
+    }
+  }
+]

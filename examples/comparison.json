@@ -1,0 +1,357 @@
+{
+  "stages": {
+    "base": {
+      "P2_07": {
+        "fixed": {
+          "crop": "Горох",
+          "day": "9",
+          "green": "0.76",
+          "limit": "0.70",
+          "delta": "0.03",
+          "imageOK": "true",
+          "risk": "false",
+          "reviewed": "",
+          "rhMax": "65.0",
+          "shelf": "Shelf2"
+        },
+        "grid": "Grid7",
+        "cells": [
+          "0.74",
+          "0.76",
+          "0.76",
+          "0.78"
+        ],
+        "uniformity": "0.9813919512951549399434778543",
+        "issue": "",
+        "action": "review",
+        "rule": "R17",
+        "rejected": [
+          "R16"
+        ]
+      },
+      "P2_08": {
+        "fixed": {
+          "crop": "Горох",
+          "day": "9",
+          "green": "0.76",
+          "limit": "0.70",
+          "delta": "0.03",
+          "imageOK": "true",
+          "risk": "false",
+          "reviewed": "",
+          "rhMax": "65.0",
+          "shelf": "Shelf2"
+        },
+        "grid": "Grid8",
+        "cells": [
+          "0.95",
+          "0.95",
+          "0.95",
+          "0.19"
+        ],
+        "uniformity": "0.5669878678605861232153447102",
+        "issue": "",
+        "action": "review",
+        "rule": "R17",
+        "rejected": [
+          "R16"
+        ]
+      }
+    },
+    "trial": {
+      "P2_07": {
+        "fixed": {
+          "crop": "Горох",
+          "day": "9",
+          "green": "0.76",
+          "limit": "0.70",
+          "delta": "0.03",
+          "imageOK": "true",
+          "risk": "false",
+          "reviewed": "",
+          "rhMax": "65.0",
+          "shelf": "Shelf2"
+        },
+        "grid": "Grid7",
+        "cells": [
+          "0.74",
+          "0.76",
+          "0.76",
+          "0.78"
+        ],
+        "uniformity": "0.9813919512951549399434778543",
+        "issue": "",
+        "action": "review",
+        "rule": "R17",
+        "rejected": [
+          "R16"
+        ]
+      },
+      "P2_08": {
+        "fixed": {
+          "crop": "Горох",
+          "day": "9",
+          "green": "0.76",
+          "limit": "0.70",
+          "delta": "0.03",
+          "imageOK": "true",
+          "risk": "false",
+          "reviewed": "",
+          "rhMax": "65.0",
+          "shelf": "Shelf2"
+        },
+        "grid": "Grid8",
+        "cells": [
+          "0.95",
+          "0.95",
+          "0.95",
+          "0.19"
+        ],
+        "uniformity": "0.5669878678605861232153447102",
+        "issue": "uneven",
+        "action": "inspect",
+        "rule": "R10",
+        "rejected": [
+          "R17",
+          "R16"
+        ]
+      }
+    },
+    "swap": {
+      "P2_07": {
+        "fixed": {
+          "crop": "Горох",
+          "day": "9",
+          "green": "0.76",
+          "limit": "0.70",
+          "delta": "0.03",
+          "imageOK": "true",
+          "risk": "false",
+          "reviewed": "",
+          "rhMax": "65.0",
+          "shelf": "Shelf2"
+        },
+        "grid": "Grid7",
+        "cells": [
+          "0.95",
+          "0.95",
+          "0.95",
+          "0.19"
+        ],
+        "uniformity": "0.5669878678605861232153447102",
+        "issue": "uneven",
+        "action": "inspect",
+        "rule": "R10",
+        "rejected": [
+          "R17",
+          "R16"
+        ]
+      },
+      "P2_08": {
+        "fixed": {
+          "crop": "Горох",
+          "day": "9",
+          "green": "0.76",
+          "limit": "0.70",
+          "delta": "0.03",
+          "imageOK": "true",
+          "risk": "false",
+          "reviewed": "",
+          "rhMax": "65.0",
+          "shelf": "Shelf2"
+        },
+        "grid": "Grid8",
+        "cells": [
+          "0.74",
+          "0.76",
+          "0.76",
+          "0.78"
+        ],
+        "uniformity": "0.9813919512951549399434778543",
+        "issue": "",
+        "action": "review",
+        "rule": "R17",
+        "rejected": [
+          "R16"
+        ]
+      }
+    }
+  },
+  "forward": [
+    {
+      "cycle": 3,
+      "level": 1,
+      "subject": "P2_08",
+      "rule": "R04",
+      "priority": 50,
+      "facts": {
+        "imageOK": "true",
+        "green": "0.76",
+        "limit": "0.70"
+      },
+      "slot": "dense",
+      "value": "yes",
+      "rejected": [],
+      "post": "log_event",
+      "demon": "IF-ADDED → повестка"
+    },
+    {
+      "cycle": 6,
+      "level": 1,
+      "subject": "P2_08",
+      "rule": "R22",
+      "priority": 44,
+      "facts": {
+        "imageOK": "true",
+        "delta": "0.03"
+      },
+      "slot": "rising",
+      "value": "yes",
+      "rejected": [],
+      "post": "log_event",
+      "demon": "IF-ADDED → повестка"
+    },
+    {
+      "cycle": 10,
+      "level": 1,
+      "subject": "P2_08",
+      "rule": "R15",
+      "priority": 25,
+      "facts": {
+        "imageOK": "true",
+        "day": "9"
+      },
+      "slot": "accepted",
+      "value": "yes",
+      "rejected": [],
+      "post": "log_event",
+      "demon": "IF-ADDED → повестка"
+    },
+    {
+      "cycle": 13,
+      "level": 2,
+      "subject": "P2_08",
+      "rule": "R05",
+      "priority": 51,
+      "facts": {
+        "imageOK": "true",
+        "dense": "yes",
+        "day": "9"
+      },
+      "slot": "stage",
+      "value": "late",
+      "rejected": [],
+      "post": "log_event",
+      "demon": "IF-ADDED → повестка"
+    },
+    {
+      "cycle": 15,
+      "level": 3,
+      "subject": "P2_08",
+      "rule": "R06",
+      "priority": 55,
+      "facts": {
+        "imageOK": "true",
+        "stage": "late",
+        "risk": "false"
+      },
+      "slot": "candidate",
+      "value": "yes",
+      "rejected": [],
+      "post": "log_event",
+      "demon": "IF-ADDED → повестка"
+    },
+    {
+      "cycle": 16,
+      "level": 4,
+      "subject": "P2_08",
+      "rule": "R23",
+      "priority": 85,
+      "facts": {
+        "imageOK": "true",
+        "candidate": "yes",
+        "uniformity": "0.5669878678605861232153447102",
+        "gridFrom": "Grid8",
+        "q1": "0.95",
+        "q2": "0.95",
+        "q3": "0.95",
+        "q4": "0.19"
+      },
+      "slot": "issue",
+      "value": "uneven",
+      "rejected": [],
+      "post": "log_event",
+      "demon": "IF-ADDED → повестка"
+    },
+    {
+      "cycle": 18,
+      "level": 5,
+      "subject": "P2_08",
+      "rule": "R10",
+      "priority": 90,
+      "facts": {
+        "imageOK": "true",
+        "issue": "uneven"
+      },
+      "slot": "action",
+      "value": "inspect",
+      "rejected": [
+        "R17",
+        "R16"
+      ],
+      "post": "log_event",
+      "demon": "IF-ADDED → повестка"
+    }
+  ],
+  "backward": {
+    "proved": true,
+    "steps": [
+      "R03 | action = repeat",
+      "imageOK = true ≠ false",
+      "R10 | action = inspect",
+      "imageOK = true ✓",
+      "R10 → R09 | issue = visual",
+      "imageOK = true ✓",
+      "risk = false ≠ true",
+      "R10 → R20 | issue = doubt",
+      "imageOK = true ✓",
+      "Нет факта reviewed",
+      "R10 → R21 | issue = critical",
+      "imageOK = true ✓",
+      "rhMax = 65.0 ✓",
+      "R21 • FILTER не выполнен",
+      "R10 → R23 | issue = uneven",
+      "imageOK = true ✓",
+      "R10 → R23 → R06 | candidate = yes",
+      "imageOK = true ✓",
+      "R10 → R23 → R06 → R05 | stage = late",
+      "imageOK = true ✓",
+      "R10 → R23 → R06 → R05 → R04 | dense = yes",
+      "imageOK = true ✓",
+      "green = 0.76 ✓",
+      "limit = 0.70 ✓",
+      "Доказано dense = yes ← R04",
+      "dense = yes ✓",
+      "day = 9 ✓",
+      "Доказано stage = late ← R05",
+      "stage = late ✓",
+      "risk = false ✓",
+      "Доказано candidate = yes ← R06",
+      "candidate = yes ✓",
+      "uniformity = 0.5669878678605861232153447102 ✓",
+      "Доказано issue = uneven ← R23",
+      "issue = uneven ✓",
+      "Доказано action = inspect ← R10",
+      "action = inspect ✓"
+    ],
+    "questions": [
+      {
+        "slot": "reviewed",
+        "why": "Цель action = inspect. Проверка R10 → R20"
+      }
+    ],
+    "actual": "inspect"
+  },
+  "fixed_equal": true,
+  "passed": true
+}

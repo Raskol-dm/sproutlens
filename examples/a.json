@@ -1,29 +1,29 @@
 {
   "op": "node",
-  "id": "Probe",
+  "id": "PeaGrid",
   "author": "Оператор",
-  "time": "2026-12-16T17:18:43+00:00",
+  "time": "2026-12-17T01:42:15+00:00",
   "shacl": true,
   "changes": {
     "semantic": {
       "added": [
-        "Probe · label · Выносной гигрометр",
-        "Probe · ako · Hygrometer",
-        "Probe · definition · Измеритель относительной влажности у выбранного лотка.",
-        "Probe · group · F"
+        "PeaGrid · label · Карта покрытия гороха",
+        "PeaGrid · ako · CoverageGrid",
+        "PeaGrid · definition · Карта долей зелени для лотка с горохом.",
+        "PeaGrid · group · I"
       ],
       "removed": []
     },
     "frames": {
       "added": [
-        "Probe · type · Class",
-        "Probe · label · Выносной гигрометр",
-        "Probe · subClassOf · Hygrometer",
-        "Probe · author · Оператор",
-        "Probe · concept · Probe",
-        "Probe · created · 2026-12-16",
-        "Probe · kind · class",
-        "Probe · modified · 2026-12-16T17:18:43+00:00"
+        "PeaGrid · type · Class",
+        "PeaGrid · label · Карта покрытия гороха",
+        "PeaGrid · subClassOf · CoverageGrid",
+        "PeaGrid · author · Оператор",
+        "PeaGrid · concept · PeaGrid",
+        "PeaGrid · created · 2026-12-17",
+        "PeaGrid · kind · class",
+        "PeaGrid · modified · 2026-12-17T01:42:15+00:00"
       ],
       "removed": []
     },
@@ -36,10 +36,7 @@
       "removed": []
     },
     "materialized": {
-      "added": [
-        "Probe · period · 2",
-        "Probe · unit · %"
-      ],
+      "added": [],
       "removed": []
     }
   },
@@ -57,5 +54,5 @@
     "R17"
   ],
   "conflicts": [],
-  "cycles": 20
+  "cycles": 19
 }

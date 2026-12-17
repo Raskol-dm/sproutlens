@@ -154,3 +154,28 @@ ex:unitConstraint sh:datatype xsd:string ;
     sh:minCount 1 ;
     sh:path ex:unit .
 
+
+ex:CoverageGridShape a sh:NodeShape ;
+    sh:targetClass ex:CoverageGrid ;
+    sh:property ex:q1Constraint, ex:q2Constraint, ex:q3Constraint, ex:q4Constraint .
+
+ex:TrayShape sh:property ex:uniformityConstraint .
+ex:uniformityConstraint sh:path ex:uniformity ;
+    sh:datatype xsd:decimal ; sh:maxCount 1 ;
+    sh:minInclusive 0.0 ; sh:maxInclusive 1.0 .
+
+ex:q1Constraint sh:path ex:q1 ;
+    sh:datatype xsd:decimal ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:minInclusive 0.0 ; sh:maxInclusive 1.0 .
+
+ex:q2Constraint sh:path ex:q2 ;
+    sh:datatype xsd:decimal ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:minInclusive 0.0 ; sh:maxInclusive 1.0 .
+
+ex:q3Constraint sh:path ex:q3 ;
+    sh:datatype xsd:decimal ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:minInclusive 0.0 ; sh:maxInclusive 1.0 .
+
+ex:q4Constraint sh:path ex:q4 ;
+    sh:datatype xsd:decimal ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:minInclusive 0.0 ; sh:maxInclusive 1.0 .
